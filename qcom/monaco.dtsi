@@ -584,6 +584,9 @@
 					<&CPU3 0x0f1b80b0 0x0f1b80b8>;
 	};
 
+	smmu_sde_iommu_region_partition: smmu_sde_iommu_region_partition {
+	};
+
 	qcom_qseecom: qseecom@61800000 {
 		compatible = "qcom,qseecom";
 		reg = <0x61800000 0x2100000>;
