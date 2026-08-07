@@ -1939,7 +1939,7 @@
 	};
 
 	aoss_qmp: power-controller@c300000 {
-		compatible = "qcom,diwali-aoss-qmp";
+		compatible = "qcom,aoss-qmp";
 		reg = <0xc300000 0x400>;
 		interrupt-parent = <&ipcc_mproc>;
 		interrupts = <IPCC_CLIENT_AOP
@@ -2004,6 +2004,7 @@
 
 		qcom,qmp = <&aoss_qmp>;
 		memory-region = <&adsp_mem>;
+		firmware-name = "adsp.mdt";
 
 		interrupts-extended = <&pdc 6 IRQ_TYPE_EDGE_RISING>,
 				      <&adsp_smp2p_in 0 0>,
@@ -2022,7 +2023,7 @@
 		qcom,smem-states = <&adsp_smp2p_out 0>;
 		qcom,smem-state-names = "stop";
 
-		glink_edge: glink-edge {
+		remoteproc_adsp_glink: glink-edge {
 			qcom,remote-pid = <2>;
 			transport = "smem";
 			mboxes = <&ipcc_mproc IPCC_CLIENT_LPASS
@@ -2073,6 +2074,7 @@
 
 		qcom,qmp = <&aoss_qmp>;
 		memory-region = <&cdsp_mem>;
+		firmware-name = "cdsp.mdt";
 
 		/* Inputs from turing */
 		interrupts-extended = <&intc GIC_SPI 578 IRQ_TYPE_EDGE_RISING>,
@@ -2093,7 +2095,7 @@
 		qcom,smem-states = <&cdsp_smp2p_out 0>;
 		qcom,smem-state-names = "stop";
 
-		glink-edge {
+		remoteproc_cdsp_glink: glink-edge {
 			qcom,remote-pid = <5>;
 			transport = "smem";
 			mboxes = <&ipcc_mproc IPCC_CLIENT_CDSP
@@ -2156,6 +2158,7 @@
 
 		qcom,qmp = <&aoss_qmp>;
 		memory-region = <&mpss_mem &system_cma>;
+		firmware-name = "modem.mdt";
 
 		/* Inputs from mss */
 		interrupts-extended = <&intc GIC_SPI 264 IRQ_TYPE_EDGE_RISING>,
