@@ -66,6 +66,7 @@ qcom,pm8550@1 {
 				  "bcl-lvl1",
 				  "bcl-lvl2";
 		qcom,pmic7-threshold;
+		qcom,vph-dynamic-threshold;
 		#thermal-sensor-cells = <1>;
 	};
 
