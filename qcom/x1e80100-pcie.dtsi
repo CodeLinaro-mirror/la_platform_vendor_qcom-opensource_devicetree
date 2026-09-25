@@ -17,7 +17,7 @@
 		regulator-max-microvolt = <3300000>;
 		enable-active-high;
 		regulator-boot-on;
-		startup-delay-us = <40000>;
+		startup-delay-us = <50000>;
 	};
 
 	pcie6: pcie@0x1bf8000 {
@@ -168,6 +168,8 @@
 		qcom,tcsr-pcie-link-config-offset = <0x1a000>;
 		qcom,tcsr-pcie-link-config-value = <0x1>;
 		qcom,tcsr-pcie-link-config-mask = <0x1>;
+
+		qcom,link-check-max-count = <0x32>; /* 250ms */
 
 		qcom,target-link-speed = <0x4>;
 		qcom,target-link-width = <0x4>;
