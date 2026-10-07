@@ -228,7 +228,14 @@ sdxkova-cpe-wkk-dtb-$(CONFIG_ARCH_SDXKOVA) += sdxkova-idp-cpe.dtb \
 				sdxkova-idp-qmp5-v3.dtb
 
 sdxkova-prpl-dtb-$(CONFIG_ARCH_SDXKOVA) += $(sdxkova-cpe-wkk-dtb-$(CONFIG_ARCH_SDXKOVA))
-sdxkova-prpl-min-dtb-$(CONFIG_ARCH_SDXKOVA) += $(sdxkova-prpl-dtb-$(CONFIG_ARCH_SDXKOVA))
+sdxkova-prpl-min-dtb-$(CONFIG_ARCH_SDXKOVA) += sdxkova-idp-cpe-1GB.dtb \
+				sdxkova-idp-cpe-v2-1GB.dtb \
+				sdxkova-idp-cpe-v3-1GB.dtb \
+				sdxkova-idp-cpe-v4-1GB.dtb \
+				sdxkova-idp-cpe-v5-1GB.dtb \
+				sdxkova-idp-cpe-v6-1GB.dtb \
+				sdxkova-idp-lga-v2-1GB.dtb \
+				sdxkova-idp-lga-v4-1GB.dtb
 sdxkova-512-dtb-$(CONFIG_ARCH_SDXKOVA) += sdxkova-idp-512mb.dtb \
 				sdxkova-idp-m2-v6.dtb
 
