@@ -8,3 +8,30 @@
 &chosen {
 	bootargs = "disable_dma32=on swiotlb=noforce cpufreq.default_governor=performance pcie_ports=compat ftrace_dump_on_oops mem=1G";
 };
+
+/delete-node/ &dsm_partition_2_mem;
+
+&access_control_db_mem {
+	no-map;
+	reg = <0x0 0x81380000 0x0 0x100000>;
+};
+
+&dsm_partition_1_mem {
+	no-map;
+	reg = <0x0 0x89a80000 0x0 0x4200000>;
+};
+
+&mpssadsp_mem {
+	no-map;
+	reg = <0x0 0x8ec00000 0x0 0xca00000>;
+};
+
+&modem_pas {
+	/delete-property/ memory-region;
+
+	memory-region = <&mpssadsp_mem>,
+				<&q6_mpss_dtb_mem>,
+				<&system_cma>,
+				<&dsm_partition_1_mem>,
+				<&qlink_logging_mem>;
+};
