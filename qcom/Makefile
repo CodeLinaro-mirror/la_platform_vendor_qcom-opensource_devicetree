@@ -348,6 +348,7 @@ YUPIK_BOARDS += \
 		yupikp-iot-rb3-gen2-videocollab-overlay.dtbo \
 		yupikp-iot-rb3-gen2-visionkit-overlay.dtbo \
 		yupikp-iot-rb3-gen2-corekit-overlay.dtbo \
+		yupikp-iot-rb3-gen2-ptz-overlay.dtbo \
 		yupikp-iot-aio-bar-overlay.dtbo \
 		yupikp-iot-360-camera-overlay.dtbo \
 		yupikp-iot-controller-overlay.dtbo \
@@ -355,6 +356,7 @@ YUPIK_BOARDS += \
 		katmaip-hsp-pm7250b-overlay.dtbo \
 		katmaip-iot-rb3-gen2-videocollab-overlay.dtbo \
 		katmaip-iot-rb3-gen2-visionkit-overlay.dtbo \
+		katmaip-iot-rb3-gen2-ptz-overlay.dtbo \
 		yupikp-idp-overlay.dtbo \
 		yupikp-qrd-overlay.dtbo \
 		yupikp-idps-amoled-overlay.dtbo \
