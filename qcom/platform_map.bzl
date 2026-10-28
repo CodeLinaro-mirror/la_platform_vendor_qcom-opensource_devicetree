@@ -110,19 +110,14 @@ _platform_map = {
     "sdxkova.prpl.min": {
         "dtb_list": [
             # keep sorted
-            {"name": "sdxkova-idp-cpe.dtb"},
-            {"name": "sdxkova-idp-cpe-v2.dtb"},
-            {"name": "sdxkova-idp-cpe-v3.dtb"},
-            {"name": "sdxkova-idp-cpe-v4.dtb"},
-            {"name": "sdxkova-idp-cpe-v5.dtb"},
-            {"name": "sdxkova-idp-cpe-v6.dtb"},
-            {"name": "sdxkova-idp-lga-v2.dtb"},
-            {"name": "sdxkova-idp-lga-v4.dtb"},
-            {"name": "sdxkova-idp-lga-v5.dtb"},
-            {"name": "sdxkova-idp-lga-v6.dtb"},
-            {"name": "sdxkova-idp-qmp5.dtb"},
-            {"name": "sdxkova-idp-qmp5-v2.dtb"},
-            {"name": "sdxkova-idp-qmp5-v3.dtb"},
+            {"name": "sdxkova-idp-cpe-1GB.dtb"},
+            {"name": "sdxkova-idp-cpe-v2-1GB.dtb"},
+            {"name": "sdxkova-idp-cpe-v3-1GB.dtb"},
+            {"name": "sdxkova-idp-cpe-v4-1GB.dtb"},
+            {"name": "sdxkova-idp-cpe-v5-1GB.dtb"},
+            {"name": "sdxkova-idp-cpe-v6-1GB.dtb"},
+            {"name": "sdxkova-idp-lga-v2-1GB.dtb"},
+            {"name": "sdxkova-idp-lga-v4-1GB.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
