@@ -3214,7 +3214,7 @@
 
 		usb_mp: usb@a4f8800 {
 			compatible = "qcom,glymur-dwc3-mp",
-				     "qcom,dwc3";
+				     "qcom,dwc3-mp";
 			reg = <0x0 0xa4f8800 0x0 0x400>;
 
 			clocks = <&gcc GCC_CFG_NOC_USB3_MP_AXI_CLK>,
@@ -3250,6 +3250,10 @@
 					<&hsc_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_MP>;
 			interconnect-names = "usb-ddr",
 					"apps-usb";
+
+			qcom,use-eusb2-phy;
+
+			wakeup-source;
 
 			#address-cells = <2>;
 			#size-cells = <2>;
