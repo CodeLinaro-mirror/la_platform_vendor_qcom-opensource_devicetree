@@ -2379,6 +2379,10 @@
 			compatible = "qcom,altmode-glink";
 			#altmode-cells = <1>;
 		};
+
+		rtc_glink: qcom,rtc-glink {
+			compatible = "qcom,rtc-glink";
+		};
 	};
 
 	pmic-glink-log {
