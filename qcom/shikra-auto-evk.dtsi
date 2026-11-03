@@ -575,6 +575,18 @@
 	};
 };
 
+/* M.2 Key E slot 3.3V rail, shared by BT and WLAN */
+&soc {
+	vreg_3p3_keye: regulator-keye {
+		compatible = "regulator-fixed";
+		regulator-name = "vreg_3p3_keye";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&expander1 6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
 &pcie0 {
 	status = "ok";
 
