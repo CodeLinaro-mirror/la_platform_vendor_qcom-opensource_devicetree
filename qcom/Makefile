@@ -805,7 +805,8 @@ MAHUA_BOARDS += \
 		   mahua-crd-cologne-overlay.dtbo \
 		   mahua-qcb-cologne-overlay.dtbo \
 		   mahua-idp-cologne-overlay.dtbo \
-		   mahua-rcm-cologne-overlay.dtbo
+		   mahua-rcm-cologne-overlay.dtbo \
+		   mahua-crd-avf-pvm.dtbo
 
 mahua-dtb-$(CONFIG_ARCH_MAHUA) += \
 	$(call add-overlays, $(MAHUA_BOARDS),$(MAHUA_BASE_DTB))

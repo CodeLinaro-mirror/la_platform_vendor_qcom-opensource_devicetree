@@ -434,3 +434,11 @@
 &usb_audio_qmi_dev {
 	status = "okay";
 };
+
+&{/} {
+	/* Devices assignable to a protected VM, as <phandle group_id> pairs. */
+	pkvm_assignable_devices {
+		compatible = "pkvm,device-assignment";
+		devices = <>;
+	};
+};
