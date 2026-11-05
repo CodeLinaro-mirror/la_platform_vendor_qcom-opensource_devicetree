@@ -20,12 +20,15 @@ properties:
   compatible:
     const: qcom,lmh-stats
 
-  qcom,cpu:
-    maxItems: 1
+  qcom,cpus:
+    $ref: "/schemas/types.yaml#/definitions/phandle-array"
+    minItems: 1
+    description: |
+      List of CPU phandles; the first available CPU is used
 
 required:
   - compatible
-  - qcom,cpu
+  - qcom,cpus
 
 additionalProperties: false
 
@@ -33,5 +36,5 @@ examples:
   - |
     qcom,lmh-stats@6 {
       compatible = "qcom,lmh-stats";
-      qcom,cpu = <&CPU6>;
+      qcom,cpus = <&CPU6 &CPU7>;
     };

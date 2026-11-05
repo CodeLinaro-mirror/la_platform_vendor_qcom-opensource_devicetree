@@ -263,12 +263,12 @@
 
 	qcom,lmh-stats@0 {
 		compatible = "qcom,lmh-stats";
-		qcom,cpu = <&CPU0>;
+		qcom,cpus = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5>;
 	};
 
 	qcom,lmh-stats@6 {
 		compatible = "qcom,lmh-stats";
-		qcom,cpu = <&CPU6>;
+		qcom,cpus = <&CPU6 &CPU7>;
 	};
 
 	qcom,cpufreq-cdev {
