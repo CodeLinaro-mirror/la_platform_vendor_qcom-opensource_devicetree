@@ -251,3 +251,8 @@
 	power-domains = <&scmi_power 31>;
 	interrupts = <GIC_SPI 718 IRQ_TYPE_LEVEL_HIGH>;
 };
+
+/* Enable the PL031 RTC virtual device. */
+&rtc {
+	status = "ok";
+};
