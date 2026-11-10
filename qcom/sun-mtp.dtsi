@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: BSD-3-Clause
-/*
- * Copyright (c) 2023-2025 Qualcomm Innovation Center, Inc. All rights reserved.
- */
+/* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. */
 
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/input.h>
@@ -363,4 +361,12 @@
 			};
 		};
 	};
+};
+
+&pcie0 {
+	qcom,no-client-based-bw-voting;
+
+	msi-map = <0x0 &gic_its 0x1400 0x1>,
+		<0x100 &gic_its 0x1401 0x1>; /* 32 event IDs */
+	qcom,drv-name = "cesta";
 };
