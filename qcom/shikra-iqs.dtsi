@@ -16,6 +16,10 @@
 	qcom,msm-id = <759 0x10000>;
 };
 
+&tlmm {
+	qcom,gpios-reserved = <115 116 6 7 8 9 14 15 16 17 49>;
+};
+
 &qcom_dma_heaps {
 	qcom,audio {
 		qcom,dma-heap-name = "qcom,audio";
