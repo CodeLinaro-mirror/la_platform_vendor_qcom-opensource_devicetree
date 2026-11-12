@@ -1080,6 +1080,23 @@
 				};
 			};
 
+			/* virtio eavb */
+			virtio-mmio@3A {
+				vdevice-type = "virtio-mmio";
+				generate = "/virtio-mmio";
+				peer-default;
+				vqs-num = <0x2>;
+				push-compatible = "virtio,mmio";
+				sync-reset;
+				dma-coherent;
+				dma_base = <0x0 0x1E6000>;
+				memory {
+					qcom,label = <0x129>;
+					#address-cells = <0x2>;
+					allocate-base;
+				};
+			};
+
 			/* reserved */
 			virtio-mmio@59 {
 				vdevice-type = "virtio-mmio";
@@ -1089,7 +1106,7 @@
 				push-compatible = "virtio,mmio";
 				sync-reset;
 				dma-coherent;
-				dma_base = <0x0 0x1E6000>;
+				dma_base = <0x0 0x226000>;
 				memory {
 					qcom,label = <0x13B>;
 					#address-cells = <0x2>;
