@@ -83,6 +83,11 @@
 			qcom,label = <0x81>;
 		};
 
+		tcsr_shared_iomem: tcsr_sh_iomem {
+			no-map;
+			qcom,label = <0x82>;
+		};
+
 		cp_pixel_mem: cp_pixel_region {
 			no-map;
 			qcom,label = <0xD0A>;

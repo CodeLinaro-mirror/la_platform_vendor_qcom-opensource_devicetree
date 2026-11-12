@@ -92,6 +92,11 @@
 			qcom,label = <0x81>;
 		};
 
+		tcsr_shared_iomem: tcsr_sh_iomem {
+			no-map;
+			qcom,label = <0x82>;
+		};
+
 		gptp_timedata_mem: gptp_timedata_region {
 			no-map;
 			qcom,label = <0x61>;
