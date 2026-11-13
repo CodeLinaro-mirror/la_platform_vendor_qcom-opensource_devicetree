@@ -643,8 +643,9 @@
 		tuivm {
 			qcom,label = <0x08>;
 			qcom,vmid = <45>;
-			tlmm-vm-gpio-list = <&tlmm 0 0 &tlmm 1 0 &tlmm 2 0
-					&tlmm 3 0 &tlmm 17 0 &tlmm 51 0x2008>;
+			tlmm-vm-gpio-list = <&tlmm 42 0 &tlmm 168 0 &tlmm 148 0 &tlmm 4 0
+					&tlmm 82 0 &tlmm 0 0 &tlmm 1 0 &tlmm 2 0 &tlmm 3 0
+					&tlmm 17 0 &tlmm 51 0>;
 		};
 	};
 
