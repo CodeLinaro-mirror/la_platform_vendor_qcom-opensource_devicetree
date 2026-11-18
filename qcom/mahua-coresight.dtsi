@@ -627,6 +627,7 @@
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+		status = "disabled";
 
 		out-ports {
 			port {
@@ -696,6 +697,8 @@
 		out-ports {
 			port {
 				tpdm_south1_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_south1_dsb>;
 				};
 			};
 		};
@@ -902,6 +905,8 @@
 		out-ports {
 			port {
 				tpdm_mm_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_mm_dsb>;
 				};
 			};
 		};
@@ -923,6 +928,8 @@
 		out-ports {
 			port {
 				tpdm_east_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_east_dsb>;
 				};
 			};
 		};
@@ -943,6 +950,8 @@
 		out-ports {
 			port {
 				tpdm_tmess_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_tmess_dsb>;
 				};
 			};
 		};
@@ -964,6 +973,8 @@
 		out-ports {
 			port {
 				tpdm_west_cmsr_cmb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_west_cmsr_cmb>;
 				};
 			};
 		};
@@ -984,6 +995,8 @@
 		out-ports {
 			port {
 				tpdm_west_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_west_dsb>;
 				};
 			};
 		};
@@ -1004,6 +1017,8 @@
 		out-ports {
 			port {
 				tpdm_center_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_center_dsb>;
 				};
 			};
 		};
@@ -1024,6 +1039,8 @@
 		out-ports {
 			port {
 				tpdm_ipcc_cmb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipcc_cmb>;
 				};
 			};
 		};
@@ -1044,6 +1061,8 @@
 		out-ports {
 			port {
 				tpdm_center_dsb1_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_center_dsb1>;
 				};
 			};
 		};
@@ -1064,6 +1083,8 @@
 		out-ports {
 			port {
 				tpdm_south2_dsb_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_south2_dsb>;
 				};
 			};
 		};
@@ -1084,6 +1105,8 @@
 		out-ports {
 			port {
 				tpdm_spel_out_ag_trace_noc: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_spel>;
 				};
 			};
 		};
@@ -1104,7 +1127,7 @@
 			port {
 				tpdm_spss_out_funnel_spss: endpoint {
 					remote-endpoint =
-					<&funnel_spss_in_tpdm_spss>;
+					<&tpda_spss_in_tpdm_spss>;
 				};
 			};
 		};
@@ -1271,6 +1294,7 @@
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+		status = "disabled";
 
 		out-ports {
 			#address-cells = <1>;
@@ -1554,9 +1578,9 @@
 
 		out-ports {
 			port {
-				tpdm_pcie_rscc_out_tn_ag: endpoint {
+				tpdm_pcie_rscc_out_tpda_pcie_rscc: endpoint {
 					remote-endpoint =
-					<&tn_ag_in_tpdm_pcie_rscc>;
+					<&tpda_pcie_rscc_in_tpdm_pcie_rscc>;
 				};
 			};
 		};
@@ -1697,6 +1721,8 @@
 		out-ports {
 			port {
 				tpdm_ddr0_dram_dpm_out_tn_ddr: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr0_dram_dpm>;
 				};
 			};
 		};
@@ -1717,6 +1743,8 @@
 		out-ports {
 			port {
 				tpdm_ddr0_llm_out_tn_ddr: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr0_llm>;
 				};
 			};
 		};
@@ -1737,6 +1765,8 @@
 		out-ports {
 			port {
 				tpdm_ddr0_ddr_dpm_out_tn_ddr: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr0_ddr_dpm>;
 				};
 			};
 		};
@@ -1757,6 +1787,8 @@
 		out-ports {
 			port {
 				tpdm_ddr0_cmsr_out_tn_ddr: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr0_cmsr>;
 				};
 			};
 		};
@@ -1904,6 +1936,8 @@
 		out-ports {
 			port {
 				tpdm_shrm2_dsb_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_shrm2_dsb>;
 				};
 			};
 		};
@@ -1924,6 +1958,8 @@
 		out-ports {
 			port {
 				tpdm_dram_dpm_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_dram_dpm>;
 				};
 			};
 		};
@@ -1944,6 +1980,8 @@
 		out-ports {
 			port {
 				tpdm_llm_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_llm>;
 				};
 			};
 		};
@@ -1964,6 +2002,8 @@
 		out-ports {
 			port {
 				tpdm_ddr_dpm_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr_dpm>;
 				};
 			};
 		};
@@ -1985,6 +2025,8 @@
 		out-ports {
 			port {
 				tpdm_cmsr_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_cmsr>;
 				};
 			};
 		};
@@ -2005,6 +2047,8 @@
 		out-ports {
 			port {
 				tpdm_ch02_dsb_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ch02_dsb>;
 				};
 			};
 		};
@@ -2025,6 +2069,8 @@
 		out-ports {
 			port {
 				tpdm_ch13_dsb_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ch13_dsb>;
 				};
 			};
 		};
@@ -2044,6 +2090,8 @@
 		out-ports {
 			port {
 				tpdm_ddr1_llcc0_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr1_llcc0>;
 				};
 			};
 		};
@@ -2063,6 +2111,8 @@
 		out-ports {
 			port {
 				tpdm_ddr1_llcc1_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr1_llcc1>;
 				};
 			};
 		};
@@ -2082,6 +2132,8 @@
 		out-ports {
 			port {
 				tpdm_ddr1_llcc2_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr1_llcc2>;
 				};
 			};
 		};
@@ -2101,6 +2153,8 @@
 		out-ports {
 			port {
 				tpdm_ddr1_llcc3_out_ddr_slice1_tn: endpoint {
+					remote-endpoint =
+					<&tn_ddr_in_tpdm_ddr1_llcc3>;
 				};
 			};
 		};
@@ -2182,6 +2236,8 @@
 		out-ports {
 			port {
 				tpdm_llm_lmh_ext_cmb_tpdm2_out_tpda_apss: endpoint {
+					remote-endpoint =
+					<&tpda_apss_in_tpdm_llm_lmh2>;
 				};
 			};
 		};
@@ -2292,14 +2348,14 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			port@0 {
-				reg = <0>;
-				funnel_spss_in_tpdm_spss: endpoint {
-					remote-endpoint =
-					<&tpdm_spss_out_funnel_spss>;
+				port@0 {
+					reg = <0>;
+					funnel_spss_in_tpdm_spss: endpoint {
+						remote-endpoint =
+						<&tpda_spss_out_funnel_spss>;
+					};
 				};
 			};
-		};
 
 		out-ports {
 			port {
@@ -3187,6 +3243,8 @@
 				port@0 {
 					reg = <0>;
 					tpda_spss_in_tpdm_spss: endpoint {
+						remote-endpoint =
+						<&tpdm_spss_out_funnel_spss>;
 					};
 				};
 
@@ -3198,13 +3256,15 @@
 			};
 		};
 
-		out-ports {
-				port {
-					tpda_spss_out_funnel_spss: endpoint {
+			out-ports {
+					port {
+						tpda_spss_out_funnel_spss: endpoint {
+							remote-endpoint =
+							<&funnel_spss_in_tpdm_spss>;
+						};
 					};
 				};
 			};
-		};
 
 	tpda_aoss: tpda@11c08000 {
 		compatible = "qcom,coresight-tpda", "arm,primecell";
@@ -3297,6 +3357,8 @@
 				port@0 {
 					reg = <0>;
 					tpda_pcie_rscc_in_tpdm_pcie_rscc: endpoint {
+						remote-endpoint =
+						<&tpdm_pcie_rscc_out_tpda_pcie_rscc>;
 					};
 				};
 		};
@@ -3400,6 +3462,14 @@
 				tpda_apss_in_tpdm_llm_lmh1: endpoint {
 					remote-endpoint =
 					<&tpdm_llm_lmh_ext_cmb_tpdm1_out_tpda_apss>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				tpda_apss_in_tpdm_llm_lmh2: endpoint {
+					remote-endpoint =
+					<&tpdm_llm_lmh_ext_cmb_tpdm2_out_tpda_apss>;
 				};
 			};
 
@@ -5188,13 +5258,13 @@
 				};
 			};
 
-			port@10 {
-				reg = <16>;
-				tn_ag_in_funnel_turing: endpoint {
-					remote-endpoint =
-					<&funnel_turing_out_tn_ag>;
+				port@10 {
+					reg = <16>;
+					tn_ag_in_tpdm_east_dsb: endpoint {
+						remote-endpoint =
+						<&tpdm_east_dsb_out_ag_trace_noc>;
+					};
 				};
-			};
 
 				port@24 {
 					reg = <36>;
@@ -5252,11 +5322,19 @@
 					};
 				};
 
-			port@19 {
-				reg = <25>;
+			port@1 {
+				reg = <1>;
 				tn_ag_in_tpdm_dlmm: endpoint {
 					remote-endpoint =
 					<&tpdm_dlmm_out_tn_ag>;
+				};
+			};
+
+			port@19 {
+				reg = <25>;
+				tn_ag_in_tpdm_tmess_dsb: endpoint {
+					remote-endpoint =
+					<&tpdm_tmess_dsb_out_ag_trace_noc>;
 				};
 			};
 
@@ -5268,13 +5346,13 @@
 				};
 			};
 
-				port@51 {
-					reg = <81>;
+				port@52 {
+					reg = <82>;
 					tn_ag_in_tpdm_south_dsb: endpoint {
 						remote-endpoint =
 						<&tpdm_south_dsb_out_tn_ag>;
+					};
 				};
-			};
 
 				port@42 {
 					reg = <66>;
@@ -5308,13 +5386,21 @@
 				};
 			};
 
-			port@21 {
-				reg = <33>;
-				tn_ag_in_funnel_apss: endpoint {
-					remote-endpoint =
-					<&funnel_apss_out_tn_ag>;
+				port@21 {
+					reg = <33>;
+					tn_ag_in_tpdm_west_dsb: endpoint {
+						remote-endpoint =
+						<&tpdm_west_dsb_out_ag_trace_noc>;
+					};
 				};
-			};
+
+				port@22 {
+					reg = <34>;
+					tn_ag_in_funnel_apss: endpoint {
+						remote-endpoint =
+						<&funnel_apss_out_tn_ag>;
+					};
+				};
 
 			port@29 {
 				reg = <41>;
@@ -5356,13 +5442,69 @@
 				};
 			};
 
-			port@40 {
-				reg = <64>;
-				tn_ag_in_tn_video: endpoint {
+			port@6 {
+				reg = <6>;
+				tn_ag_in_tpdm_mm_dsb: endpoint {
 					remote-endpoint =
-					<&tn_video_out_tn_ag>;
+					<&tpdm_mm_dsb_out_ag_trace_noc>;
 				};
 			};
+
+			port@20 {
+				reg = <32>;
+				tn_ag_in_tpdm_west_cmsr_cmb: endpoint {
+					remote-endpoint =
+					<&tpdm_west_cmsr_cmb_out_ag_trace_noc>;
+				};
+			};
+
+			port@46 {
+				reg = <70>;
+				tn_ag_in_tpdm_spel: endpoint {
+					remote-endpoint =
+					<&tpdm_spel_out_ag_trace_noc>;
+				};
+			};
+
+			port@4a {
+				reg = <74>;
+				tn_ag_in_tpdm_south1_dsb: endpoint {
+					remote-endpoint =
+					<&tpdm_south1_dsb_out_ag_trace_noc>;
+				};
+			};
+
+			port@4b {
+				reg = <75>;
+				tn_ag_in_tpdm_south2_dsb: endpoint {
+					remote-endpoint =
+					<&tpdm_south2_dsb_out_ag_trace_noc>;
+				};
+			};
+
+			port@3f {
+				reg = <63>;
+				tn_ag_in_tpdm_center_dsb: endpoint {
+					remote-endpoint =
+					<&tpdm_center_dsb_out_ag_trace_noc>;
+				};
+			};
+
+				port@40 {
+					reg = <64>;
+					tn_ag_in_tpdm_ipcc_cmb: endpoint {
+						remote-endpoint =
+						<&tpdm_ipcc_cmb_out_ag_trace_noc>;
+					};
+				};
+
+				port@47 {
+					reg = <71>;
+					tn_ag_in_tn_video: endpoint {
+						remote-endpoint =
+						<&tn_video_out_tn_ag>;
+					};
+				};
 
 			port@48 {
 				reg = <72>;
@@ -5372,18 +5514,25 @@
 				};
 			};
 
-			port@50 {
-				reg = <80>;
-				#address-cells = <1>;
-				#size-cells = <0>;
-				tn_ag_in_tn_mdss: endpoint@0 {
-					reg = <0>;
-					remote-endpoint =
-					<&tn_mdss_out_tn_ag>;
+				port@53 {
+					reg = <83>;
+					tn_ag_in_tpdm_center_dsb1: endpoint {
+						remote-endpoint =
+						<&tpdm_center_dsb1_out_ag_trace_noc>;
+					};
 				};
 
-				tn_ag_in_tpdm_sdcc5_4: endpoint@1 {
-					reg = <1>;
+				port@35 {
+					reg = <53>;
+					tn_ag_in_funnel_turing: endpoint {
+						remote-endpoint =
+						<&funnel_turing_out_tn_ag>;
+					};
+				};
+
+			port@50 {
+				reg = <80>;
+				tn_ag_in_tpdm_sdcc5_4: endpoint {
 					remote-endpoint =
 					<&tpdm_sdcc5_4_out_tn_ag>;
 				};
@@ -5391,18 +5540,17 @@
 
 			port@32 {
 				reg = <50>;
-				#address-cells = <1>;
-				#size-cells = <0>;
-				tn_ag_in_tpdm_pcie_rscc: endpoint@0 {
-					reg = <0>;
-					remote-endpoint =
-					<&tpdm_pcie_rscc_out_tn_ag>;
-				};
-
-				tn_ag_in_tpda_pcie_rscc: endpoint@1 {
-					reg = <1>;
+				tn_ag_in_tpda_pcie_rscc: endpoint {
 					remote-endpoint =
 					<&tpda_pcie_rscc_out_ag_trace_noc>;
+				};
+			};
+
+			port@4f {
+				reg = <79>;
+				tn_ag_in_tn_mdss: endpoint {
+					remote-endpoint =
+					<&tn_mdss_out_tn_ag>;
 				};
 			};
 
@@ -5659,61 +5807,181 @@
 				};
 			};
 
-			port@7 {
-				reg = <7>;
-				tn_ddr_in_tpdm_ddr_llcc0: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_llcc0_out_tn_ddr>;
+				port@7 {
+					reg = <7>;
+					tn_ddr_in_tpdm_ddr_llcc0: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_llcc0_out_tn_ddr>;
+					};
 				};
-			};
 
-			port@8 {
-				reg = <8>;
-				tn_ddr_in_tpdm_ddr_llcc1: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_llcc1_out_tn_ddr>;
+				port@17 {
+					reg = <23>;
+					tn_ddr_in_tpdm_ddr1_llcc0: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr1_llcc0_out_ddr_slice1_tn>;
+					};
 				};
-			};
 
-			port@9 {
-				reg = <9>;
-				tn_ddr_in_tpdm_ddr_llcc2: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_llcc2_out_tn_ddr>;
+				port@8 {
+					reg = <8>;
+					tn_ddr_in_tpdm_ddr_llcc1: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_llcc1_out_tn_ddr>;
+					};
 				};
-			};
 
-			port@a {
-				reg = <10>;
-				tn_ddr_in_tpdm_ddr_llcc3: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_llcc3_out_tn_ddr>;
+				port@18 {
+					reg = <24>;
+					tn_ddr_in_tpdm_ddr1_llcc1: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr1_llcc1_out_ddr_slice1_tn>;
+					};
 				};
-			};
 
-			port@b {
-				reg = <11>;
-				tn_ddr_in_tpdm_ddr_shrm: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_shrm_out_tn_ddr>;
+				port@9 {
+					reg = <9>;
+					tn_ddr_in_tpdm_ddr_llcc2: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_llcc2_out_tn_ddr>;
+					};
 				};
-			};
 
-			port@f {
-				reg = <15>;
-				tn_ddr_in_tpdm_ddr_ch02: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_ch02_out_tn_ddr>;
+				port@19 {
+					reg = <25>;
+					tn_ddr_in_tpdm_ddr1_llcc2: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr1_llcc2_out_ddr_slice1_tn>;
+					};
 				};
-			};
 
-			port@10 {
-				reg = <16>;
-				tn_ddr_in_tpdm_ddr_ch13: endpoint {
-					remote-endpoint =
-					<&tpdm_ddr_ch13_out_tn_ddr>;
+				port@a {
+					reg = <10>;
+					tn_ddr_in_tpdm_ddr_llcc3: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_llcc3_out_tn_ddr>;
+					};
 				};
-			};
+
+				port@1a {
+					reg = <26>;
+					tn_ddr_in_tpdm_ddr1_llcc3: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr1_llcc3_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@b {
+					reg = <11>;
+					tn_ddr_in_tpdm_ddr_shrm: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_shrm_out_tn_ddr>;
+					};
+				};
+
+				port@1c {
+					reg = <28>;
+					tn_ddr_in_tpdm_shrm2_dsb: endpoint {
+						remote-endpoint =
+						<&tpdm_shrm2_dsb_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@c {
+					reg = <12>;
+					tn_ddr_in_tpdm_ddr0_dram_dpm: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr0_dram_dpm_out_tn_ddr>;
+					};
+				};
+
+				port@12 {
+					reg = <18>;
+					tn_ddr_in_tpdm_dram_dpm: endpoint {
+						remote-endpoint =
+						<&tpdm_dram_dpm_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@d {
+					reg = <13>;
+					tn_ddr_in_tpdm_ddr0_llm: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr0_llm_out_tn_ddr>;
+					};
+				};
+
+				port@13 {
+					reg = <19>;
+					tn_ddr_in_tpdm_llm: endpoint {
+						remote-endpoint =
+						<&tpdm_llm_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@e {
+					reg = <14>;
+					tn_ddr_in_tpdm_ddr0_ddr_dpm: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr0_ddr_dpm_out_tn_ddr>;
+					};
+				};
+
+				port@14 {
+					reg = <20>;
+					tn_ddr_in_tpdm_ddr_dpm: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_dpm_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@f {
+					reg = <15>;
+					tn_ddr_in_tpdm_ddr_ch02: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_ch02_out_tn_ddr>;
+					};
+				};
+
+				port@15 {
+					reg = <21>;
+					tn_ddr_in_tpdm_ch02_dsb: endpoint {
+						remote-endpoint =
+						<&tpdm_ch02_dsb_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@10 {
+					reg = <16>;
+					tn_ddr_in_tpdm_ddr_ch13: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr_ch13_out_tn_ddr>;
+					};
+				};
+
+				port@16 {
+					reg = <22>;
+					tn_ddr_in_tpdm_ch13_dsb: endpoint {
+						remote-endpoint =
+						<&tpdm_ch13_dsb_out_ddr_slice1_tn>;
+					};
+				};
+
+				port@11 {
+					reg = <17>;
+					tn_ddr_in_tpdm_ddr0_cmsr: endpoint {
+						remote-endpoint =
+						<&tpdm_ddr0_cmsr_out_tn_ddr>;
+					};
+				};
+
+				port@1b {
+					reg = <27>;
+					tn_ddr_in_tpdm_cmsr: endpoint {
+						remote-endpoint =
+						<&tpdm_cmsr_out_ddr_slice1_tn>;
+					};
+				};
 		};
 
 		out-ports {
