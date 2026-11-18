@@ -1044,8 +1044,6 @@
 						0x4400 2>;
 			};
 
-
-
 			qcom,pmic_glink_rpmsg {
 				qcom,glink-channels = "PMIC_RTR_ADSP_APPS";
 			};
@@ -1123,8 +1121,6 @@
 						0x4400 2>;
 			};
 
-
-
 			qcom,msm_cdsprm_rpmsg {
 				compatible = "qcom,msm-cdsprm-rpmsg";
 				qcom,glink-channels = "cdsprmglink-apps-dsp";
@@ -1199,11 +1195,8 @@
 				qcom,intents = <0x800  5
 						0x2000 3
 						0x4400 2>;
-
 				qcom,no-wake-svc = <0x190>;
 			};
-
-
 		};
 	};
 
