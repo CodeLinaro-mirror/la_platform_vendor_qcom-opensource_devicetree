@@ -1223,6 +1223,12 @@ dtb-y += $(autogvm-dtb-y) $(autogvm-overlays-dtb-y)
 endif
 endif
 
+ifneq ($(filter y, $(CONFIG_ARCH_LEMANS) $(CONFIG_ARCH_MONACO_AUTO) $(CONFIG_ARCH_NORD)),)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+dtb-y += autogvm-overlay.dtbo
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_ALOR), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += alor-vm-atp-overlay.dtbo \
