@@ -1,0 +1,288 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/misc/qcom,qsh-bridge.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Qualcomm Sensor Hub Bridge
+
+maintainers:
+  - Mohammed Aslam <aslamoha@qti.qualcomm.com>
+
+description: |
+  The Qualcomm Sensor Hub (QSH) bridge provides APSS-side services to
+  sensor-hub clients. Optional bridge features are described by child nodes.
+  The power-rails feature maps rail names used by clients to regulator
+  supplies and requires a load vote for each generic off, standby, and
+  active mode. Voltage and enable settings may also be provided per mode.
+
+properties:
+  compatible:
+    const: qcom,qsh-bridge
+
+  power-rails:
+    type: object
+    description:
+      Power-rail feature configuration. Each rail can be described by a child
+      node, or the rail names and regulator supplies can be provided as arrays.
+
+    properties:
+      qcom,rail-names:
+        $ref: /schemas/types.yaml#/definitions/string-array
+        minItems: 1
+        items:
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+          - pattern: "^.{1,63}$"
+        description:
+          Names used by sensor-hub clients to look up power rails.
+
+      qcom,supply-names:
+        $ref: /schemas/types.yaml#/definitions/string-array
+        minItems: 1
+        items:
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+          - pattern: "^.{1,56}$"
+        description:
+          Regulator supply names corresponding by index to qcom,rail-names.
+
+      qcom,mode-load-microamps:
+        $ref: /schemas/types.yaml#/definitions/uint32-array
+        minItems: 3
+        maxItems: 3
+        items:
+          maximum: 2147483647
+        description: |
+          Per-mode regulator load votes shared by all rails in array-based
+          configuration, ordered as off, standby, and active. Values are in
+          microamps. Child-node rail configurations specify the load on each
+          generic PAM mode instead.
+
+    oneOf:
+      - required:
+          - qcom,rail-names
+          - qcom,supply-names
+          - qcom,mode-load-microamps
+      - properties:
+          qcom,rail-names: false
+          qcom,supply-names: false
+          qcom,mode-load-microamps: false
+        additionalProperties: true
+
+    allOf:
+      - if:
+          required: ["qcom,rail-names"]
+        then:
+          patternProperties:
+            "^[a-z0-9_]+(?:-[a-z0-9_]+)*$": false
+          additionalProperties: true
+
+    patternProperties:
+      "^[a-z0-9_]+(?:-[a-z0-9_]+)*$":
+        $ref: "#/$defs/rail"
+
+    additionalProperties: false
+
+patternProperties:
+  ".*-supply$":
+    $ref: /schemas/types.yaml#/definitions/phandle
+    description:
+      Regulator supply phandle on the qsh-bridge consumer node. For child-node
+      rail configuration, the property name must match qcom,supply-name in the
+      corresponding rail. For array-based configuration, it must match an
+      entry in qcom,supply-names. Do not place supply phandles in rail or mode
+      configuration child nodes.
+
+required:
+  - compatible
+
+additionalProperties: false
+
+$defs:
+  mode:
+    type: object
+    properties:
+      qcom,voltage-microvolt:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        maximum: 2147483647
+        description: Requested rail voltage in microvolts.
+
+      voltage-microvolt:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        maximum: 2147483647
+        deprecated: true
+        description: Deprecated; use qcom,voltage-microvolt.
+
+      voltage:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        maximum: 2147483
+        deprecated: true
+        description: Deprecated millivolt value; use qcom,voltage-microvolt.
+
+      qcom,enable:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        enum: [0, 1]
+        description: Whether the rail is enabled in this mode.
+
+      qcom,load-microamp:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        maximum: 2147483647
+        description: Regulator load vote for this mode, in microamps.
+
+    not:
+      anyOf:
+        - required: ["qcom,voltage-microvolt", voltage-microvolt]
+        - required: ["qcom,voltage-microvolt", voltage]
+        - required: [voltage-microvolt, voltage]
+
+    required:
+      - qcom,load-microamp
+
+    additionalProperties: false
+
+  modes:
+    type: object
+    properties:
+      generic_off:
+        $ref: "#/$defs/mode"
+
+      generic_standby:
+        $ref: "#/$defs/mode"
+
+      generic_active:
+        $ref: "#/$defs/mode"
+
+    required:
+      - generic_off
+      - generic_standby
+      - generic_active
+
+    additionalProperties: false
+
+  mode-config:
+    type: object
+    description: Mode table configuration for the enclosing power rail.
+    properties:
+      pam-modes:
+        $ref: "#/$defs/modes"
+
+      qcom,modes:
+        $ref: "#/$defs/modes"
+
+    oneOf:
+      - required: [pam-modes]
+      - required: ["qcom,modes"]
+
+    additionalProperties: false
+
+  rail:
+    type: object
+    properties:
+      qcom,rail-name:
+        $ref: /schemas/types.yaml#/definitions/string
+        pattern: "^.{1,63}$"
+        description: Name exposed to sensor-hub clients for this rail.
+
+      pam-name:
+        $ref: /schemas/types.yaml#/definitions/string
+        pattern: "^.{1,63}$"
+        deprecated: true
+        description: Deprecated; use qcom,rail-name.
+
+      qcom,pam-mode-count:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        minimum: 3
+        maximum: 3
+        description: |
+          Number of generic PAM mode entries. If present, this must be three
+          and match the off, standby, and active entries.
+
+      pam-mode-count:
+        $ref: /schemas/types.yaml#/definitions/uint32
+        minimum: 3
+        maximum: 3
+        deprecated: true
+        description: Deprecated; use qcom,pam-mode-count.
+
+      qcom,supply-name:
+        $ref: /schemas/types.yaml#/definitions/string
+        pattern: "^.{1,56}$"
+        description:
+          Regulator supply name. The matching <supply-name>-supply phandle
+          must be on the qsh-bridge device node, separate from this rail's
+          required mode table. The length limit leaves room for the `-supply`
+          suffix in the driver's property-name buffer.
+
+      mode-config:
+        $ref: "#/$defs/mode-config"
+
+      pam-modes:
+        $ref: "#/$defs/modes"
+
+      qcom,modes:
+        $ref: "#/$defs/modes"
+
+    required:
+      - qcom,supply-name
+
+    not:
+      anyOf:
+        - required: ["qcom,rail-name", pam-name]
+        - required: ["qcom,pam-mode-count", pam-mode-count]
+
+    oneOf:
+      - required: [pam-modes]
+      - required: ["qcom,modes"]
+      - required: [mode-config]
+
+    additionalProperties: false
+
+examples:
+  - |
+    / {
+        qsh_vdd_cq: regulator-vdd-cq { };
+
+        qsh-bridge {
+            compatible = "qcom,qsh-bridge";
+            sensors-vdd-cq-supply = <&qsh_vdd_cq>;
+
+            power-rails {
+                sensors_vdd_cq {
+                    qcom,rail-name = "sensors_vdd_cq";
+                    qcom,pam-mode-count = <3>;
+                    qcom,supply-name = "sensors-vdd-cq";
+
+                    mode-config {
+                        pam-modes {
+                            generic_off {
+                                qcom,voltage-microvolt = <1800000>;
+                                qcom,enable = <0>;
+                                qcom,load-microamp = <0>;
+                            };
+                            generic_standby {
+                                qcom,voltage-microvolt = <1800000>;
+                                qcom,enable = <1>;
+                                qcom,load-microamp = <0>;
+                            };
+                            generic_active {
+                                qcom,voltage-microvolt = <1800000>;
+                                qcom,enable = <1>;
+                                qcom,load-microamp = <200000>;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
