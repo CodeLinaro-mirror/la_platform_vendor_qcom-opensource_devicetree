@@ -74,6 +74,26 @@
 				qcom,dump-id = <0x7>;
 			};
 
+			c800_context {
+				qcom,dump-size = <0x800>;
+				qcom,dump-id = <0x8>;
+			};
+
+			c900_context {
+				qcom,dump-size = <0x800>;
+				qcom,dump-id = <0x9>;
+			};
+
+			c1000_context {
+				qcom,dump-size = <0x800>;
+				qcom,dump-id = <0x10>;
+			};
+
+			c110_context {
+				qcom,dump-size = <0x800>;
+				qcom,dump-id = <0x11>;
+			};
+
 			rpmh {
 				qcom,dump-size = <0xc10000>;
 				qcom,dump-id = <0xec>;
