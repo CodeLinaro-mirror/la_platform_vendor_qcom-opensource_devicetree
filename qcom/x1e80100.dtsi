@@ -2626,6 +2626,8 @@
 			qcom,use-eusb2-phy;
 			qcom,host-poweroff-in-pm-suspend;
 			qcom,default-mode-host;
+			qcom,disable-host-ssphy-powerdown;
+			qcom,force-suspend;
 			qcom,dis-sending-cm-l1-quirk;
 			qcom,core-clk-rate = <200000000>;
 			qcom,core-clk-rate-hs = <66666667>;
@@ -2637,6 +2639,7 @@
 
 			qcom,pm-qos-latency = <2>;
 
+			wakeup-source;
 			/*
 			 * Establish dependency on smmu driver so that depopulate path of
 			 * deferred probe doesn't run into existing bug in smmu driver.
@@ -3051,7 +3054,7 @@
 		/* QRTR MHI entry for SDX35 */
 		qcom,qrtr-mhi-cnss3 {
 			compatible = "qcom,qrtr-mhi";
-			qcom,dev-id = <0x110a>;
+			qcom,dev-id = <0x011a>;
 			qcom,net-id = <0>;
 			qcom,low-latency;
 		};

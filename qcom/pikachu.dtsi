@@ -585,6 +585,13 @@
 				qcom,glink-channels = "dhms_mcu0";
 				qcom,intents = <0x400 20>;
 			};
+
+			qcom,glinkpkt-lmcu-aisw-0 {
+				qcom,glink-channels = "aisw_0";
+				qcom,intents = <0x4000 10
+						0x2000 3
+						0x3E8  7>;
+			};
 		};
 	};
 
@@ -844,6 +851,13 @@
 			qcom,glinkpkt-edge = "lmcu";
 			qcom,glinkpkt-ch-name = "qsh_drc_1_5";
 			qcom,glinkpkt-dev-name = "glinkpkt_lmcu_qsh_drc_1_5";
+			qcom,glinkpkt-enable-ch-close;
+		};
+
+		qcom,glinkpkt-lmcu-aisw-0 {
+			qcom,glinkpkt-edge = "lmcu";
+			qcom,glinkpkt-ch-name = "aisw_0";
+			qcom,glinkpkt-dev-name = "glinkpkt_lmcu_aisw_0";
 			qcom,glinkpkt-enable-ch-close;
 		};
 	};
@@ -1241,7 +1255,7 @@
 		#address-cells = <1>;
 		#size-cells = <1>;
 		ranges;
-		reg = <0x1901C040 0xFC0>, <0x1901C000 0x40>;
+		reg = <0x1901BE40 0x11C0>, <0x1901BE00 0x40>;
 		reg-names = "mem-base", "buff-fill-base";
 
 		bwprof_ddr: ddr {
@@ -1640,6 +1654,12 @@
 		hyplog-address-offset = <0x410>;
 		hyplog-size-offset = <0x414>;
 		tmecrashdump-address-offset = <0x81CA0000>;
+	};
+
+	qcom,power-state {
+		compatible = "qcom,power-state";
+		qcom,subsys-name = "cdsp", "lpass", "soccp";
+		qcom,rproc-handle = <&cdsp_pas>, <&adsp_pas>, <&soccp_pas>;
 	};
 
 	tlmm: pinctrl@f000000 {
@@ -2492,6 +2512,13 @@
 			qcom,smem-id = <686>;
 			qcom,smem-host = <2>;
 		};
+	};
+
+	kryo-erp {
+		compatible = "arm,arm64-kryo-cpu-erp";
+		interrupts = <GIC_PPI 0 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "l1-l2-faultirq","l3-scu-faultirq";
 	};
 
 	adsp_pas: remoteproc-adsp@33C00000 {
