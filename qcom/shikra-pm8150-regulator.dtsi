@@ -198,7 +198,7 @@
 		status = "okay";
 		L5A: pm8150_l5: regulator-l5a-e0 {
 			regulator-min-microvolt = <788000>;
-			regulator-max-microvolt = <1050000>;
+			regulator-max-microvolt = <1304000>;
 			qcom,init-voltage = <928000>;
 			status = "okay";
 		};
