@@ -613,5 +613,9 @@ properties:
              - qcom,idp
          - const: qcom,pikachups
 
+      - description: Qualcomm Technologies, Inc. COCO
+        items:
+          - const: qcom,coco
+
 
 additionalProperties: true
