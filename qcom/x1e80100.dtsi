@@ -1027,6 +1027,7 @@
 			#reset-cells = <1>;
 
 			qcom,max-cpus = <12>;
+			qcom,enforce-high-irq-cpus;
 
 			status = "disabled";
 
