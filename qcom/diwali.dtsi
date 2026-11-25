@@ -2585,16 +2585,6 @@
 		qcom,max-cpus = <8>;
 		qcom,cluster-mask = <0x0f 0x70 0x80>;
 
-		/* Multilevel clock scaling support for higher ufs clock freq */
-		multi-level-clk-scaling-support;
-		axi-turbo-clk-freq = <403000000>;
-		axi-turbo-l1-clk-freq = <403000000>;
-		ice-turbo-clk-freq = <600000000>;
-		ice-turbo-l1-clk-freq = <600000000>;
-		unipro-turbo-clk-freq = <600000000>;
-		unipro-turbo-l1-clk-freq = <600000000>;
-
-
 		/* CGC bit needs to disable fot target supporting higher ufs clock freq */
 		disable-cgc;
 
