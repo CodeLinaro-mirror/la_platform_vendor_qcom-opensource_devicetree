@@ -51,8 +51,10 @@
 
 	vdevs {
 		compatible = "simple-bus";
-		virtio_input_keyboard@1c150000 {
+		virtio_input: virtio_input_keyboard {
 			compatible = "virtio,mmio";
+			reg = <0x1c800000 0x1000>;
+			interrupts = <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH>;
 			wakeup-source;
 		};
 	};
