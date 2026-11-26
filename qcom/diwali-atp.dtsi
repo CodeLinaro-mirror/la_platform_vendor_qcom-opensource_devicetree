@@ -114,6 +114,17 @@
 	status = "ok";
 };
 
+&fsa4480 {
+	mode-switch;
+
+	port {
+		fsa4480_mux: endpoint {
+			remote-endpoint = <&ucsi_audio_mux>;
+		};
+	};
+};
+
+
 &usb0 {
 	usb-role-switch;
 	extcon = <&eud>;
@@ -143,6 +154,13 @@
 
 				usb_port0_connector: endpoint {
 					remote-endpoint = <&usb_port0>;
+				};
+			};
+			port@1 {
+				reg = <1>;
+
+				ucsi_audio_mux: endpoint {
+					remote-endpoint = <&fsa4480_mux>;
 				};
 			};
 		};
