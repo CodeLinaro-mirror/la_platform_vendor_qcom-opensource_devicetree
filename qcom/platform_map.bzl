@@ -364,7 +364,6 @@ _platform_map = {
         "dtb_list": [
             {"name": "malabar.dtb"},
             {"name": "malabar-4gb.dtb"},
-            {"name": "malabar-qmb.dtb"},
             {
                 "name": "malabarp.dtb",
                 "apq": True,
