@@ -19,6 +19,7 @@
 
 /delete-node/ &cdsp_pas;
 /delete-node/ &video_mem;
+/delete-node/ &qcom_cedev;
 
 &reserved_memory {
 	/delete-node/ pvm_fw_region@86300000;
