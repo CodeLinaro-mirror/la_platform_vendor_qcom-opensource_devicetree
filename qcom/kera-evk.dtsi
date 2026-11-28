@@ -305,7 +305,6 @@
 	periph-3a1-supply = <&S3D_LEVEL>;
 	periph-3a2-supply = <&S4D_LEVEL>;
 	periph-3a3-supply = <&S5D_LEVEL>;
-	periph-6c1-supply = <&L1G>;
 	periph-6c2-supply = <&L2G>;
 	periph-6c3-supply = <&L3G>;
 };
@@ -542,5 +541,10 @@
 };
 
 &L7M {
+	status = "disabled";
+};
+
+/* No routing for L1G on EVK. */
+&L1G {
 	status = "disabled";
 };
