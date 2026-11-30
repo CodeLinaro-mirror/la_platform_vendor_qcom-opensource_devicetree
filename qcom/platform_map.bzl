@@ -29,6 +29,7 @@ _platform_map = {
             {"name": "sa8797p-sdp8-vm-lv-mt.dtb"},
             {"name": "seca-sdp8-vm-la.dtb"},
             {"name": "seca-sdp8-vm-lv-mt.dtb"},
+            {"name": "seca-sdp8-vm-la-mt.dtb"},
             {"name": "lemans-vm-la-mt.dtb"},
             {"name": "lemans-vm-la1-mt.dtb"},
             {"name": "sa8255p-sdp8-vm-la.dtb"},
@@ -70,6 +71,7 @@ _platform_map = {
             {"name": "sa8797p-sdp8-vm-lv-mt-overlay.dtbo"},
             {"name": "seca-sdp8-vm-la-overlay.dtbo"},
             {"name": "seca-sdp8-vm-lv-mt-overlay.dtbo"},
+            {"name": "seca-sdp8-vm-la-mt-overlay.dtbo"},
             {"name": "lemans-vm-la-mt-overlay.dtbo"},
             {"name": "lemans-vm-la1-mt-overlay.dtbo"},
             {"name": "sa8255p-sdp8-vm-la-overlay.dtbo"},
@@ -317,6 +319,10 @@ _platform_map = {
             {"name": "waipiop.dtb"},
             {"name": "waipio-v2.dtb"},
             {"name": "waipiop-v2.dtb"},
+            {"name": "diwali.dtb"},
+            {"name": "diwalip.dtb"},
+            {"name": "diwali-lte.dtb"},
+            {"name": "diwali-hsp.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
@@ -344,6 +350,16 @@ _platform_map = {
             {"name": "waipio-mtp-xr-overlay.dtbo"},
             {"name": "waipio-cdp-xr-pcie-overlay.dtbo"},
             {"name": "waipio-mtp-xr-pcie-overlay.dtbo"},
+            {"name": "diwali-rumi-overlay.dtbo"},
+            {"name": "diwali-idp-overlay.dtbo"},
+            {"name": "diwali-atp-overlay.dtbo"},
+            {"name": "diwali-qrd-overlay.dtbo"},
+            {"name": "diwali-idp-amoled-overlay.dtbo"},
+            {"name": "diwali-idp-usbc-overlay.dtbo"},
+            {"name": "diwali-idp-hsp-overlay.dtbo"},
+            {"name": "diwali-idp-nopmi-overlay.dtbo"},
+            {"name": "diwali-qrd-nopmi-overlay.dtbo"},
+            {"name": "diwali-qrd-pm8350b-overlay.dtbo"},
         ],
     },
     "malabar": {
@@ -804,6 +820,15 @@ _platform_map = {
             {"name": "malabar-oemvm-cdp-overlay.dtbo"},
         ],
     },
+    "waipio-tuivm": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "waipio-vm-cdp.dtb"},
+            {"name": "waipio-vm-mtp.dtb"},
+            {"name": "waipio-vm-qrd.dtb"},
+            {"name": "waipio-vm-rumi.dtb"},
+        ],
+    },
     "gen3auto": {
         "dtb_list": [
             # keep sorted
@@ -1150,6 +1175,8 @@ _platform_map = {
             {"name": "pikachups-idp-overlay.dtbo"},
             {"name": "pikachus-idp-dtof-overlay.dtbo"},
             {"name": "pikachups-idp-dtof-overlay.dtbo"},
+            {"name": "pikachu-idp-wcn-v2-overlay.dtbo"},
+            {"name": "pikachup-idp-wcn-v2-overlay.dtbo"},
             {"name": "pikachu-rumi-overlay.dtbo"},
         ],
     },
@@ -1205,34 +1232,57 @@ _platform_map = {
     "shikra_tiny": {
         "dtb_list": [
             # keep sorted
-            {"name": "shikra-cqm.dtb"},
+            {"name": "shikra-cqm-1gb.dtb"},
             {
-                "name": "shikra-cqs.dtb",
+                "name": "shikra-cqs-1gb.dtb",
                 "apq": True,
             },
-            {"name": "shikra-cqm-fp1.dtb"},
+            {"name": "shikra-cqm-fp1-1gb.dtb"},
             {
-                "name": "shikra-cqs-fp1.dtb",
+                "name": "shikra-cqs-fp1-1gb.dtb",
                 "apq": True,
             },
-            {"name": "shikra-cqm-fp2.dtb"},
+            {"name": "shikra-cqm-fp2-1gb.dtb"},
             {
-                "name": "shikra-cqs-fp2.dtb",
+                "name": "shikra-cqs-fp2-1gb.dtb",
+                "apq": True,
+            },
+            {"name": "shikra-cqm-2gb.dtb"},
+            {
+                "name": "shikra-cqs-2gb.dtb",
+                "apq": True,
+            },
+            {"name": "shikra-cqm-fp1-2gb.dtb"},
+            {
+                "name": "shikra-cqs-fp1-2gb.dtb",
+                "apq": True,
+            },
+            {"name": "shikra-cqm-fp2-2gb.dtb"},
+            {
+                "name": "shikra-cqs-fp2-2gb.dtb",
                 "apq": True,
             },
         ],
         "dtbo_list": [
             # keep sorted
-            {"name": "shikra-evk-kunlun-nfc-atp-overlay.dtbo"},
-            {"name": "shikra-evk-kunlun-nfc-imxcam-m2-cologne-overlay.dtbo"},
-            {"name": "shikra-evk-kunlun-nfc-imxcam-m2-hsp-overlay.dtbo"},
-            {"name": "shikra-evk-kunlun-nfc-imxcam-overlay.dtbo"},
-            {"name": "shikra-evk-kunlun-nfc-m2-cologne-overlay.dtbo"},
-            {"name": "shikra-evk-kunlun-nfc-m2-hsp-overlay.dtbo"},
-            {"name": "shikra-evk-kunlun-nfc-overlay.dtbo"},
-            {"name": "shikra-lite-evk-eSMPS-nfc-imxcam-overlay.dtbo"},
-            {"name": "shikra-lite-evk-eSMPS-nfc-overlay.dtbo"},
-            {"name": "shikra-rumi-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-atp-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-atp-2gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-imxcam-m2-cologne-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-imxcam-m2-cologne-2gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-imxcam-m2-hsp-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-imxcam-m2-hsp-2gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-imxcam-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-imxcam-2gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-m2-cologne-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-m2-cologne-2gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-m2-hsp-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-m2-hsp-2gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-1gb-overlay.dtbo"},
+            {"name": "shikra-evk-kunlun-nfc-2gb-overlay.dtbo"},
+            {"name": "shikra-lite-evk-eSMPS-nfc-imxcam-1gb-overlay.dtbo"},
+            {"name": "shikra-lite-evk-eSMPS-nfc-imxcam-2gb-overlay.dtbo"},
+            {"name": "shikra-lite-evk-eSMPS-nfc-1gb-overlay.dtbo"},
+            {"name": "shikra-lite-evk-eSMPS-nfc-2gb-overlay.dtbo"},
         ],
     },
     "shikra-tuivm": {

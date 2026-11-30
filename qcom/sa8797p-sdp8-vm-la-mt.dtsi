@@ -35,7 +35,7 @@
 };
 
 &chosen {
-	bootconfig = "androidboot.dtbo_idx=28 androidboot.fstab_suffix=hqx.nord.qcom";
+	bootconfig = "androidboot.dtbo_idx=30 androidboot.fstab_suffix=hqx.nord.qcom";
 };
 
 &reserved_memory {
@@ -302,4 +302,9 @@
 		instance-id = <2>;
 		dsp-type = <5>;
 	};
+};
+
+/* Enable the PL031 RTC virtual device. */
+&rtc {
+	status = "ok";
 };

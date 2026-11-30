@@ -26,7 +26,7 @@
 	#size-cells = <2>;
 
 	chosen: chosen {
-		bootargs = "console=ttyMSM0,115200n8 loglevel=8 kpti=0 log_buf_len=256K kernel.panic_on_rcu_stall=1 swiotlb=noforce loop.max_part=7 cgroup.memory=nokmem,nosocket pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 cpufreq.default_governor=performance pelt=8 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 irqaffinity=0-3 ftrace_dump_on_oops pstore.compress=none fsa4480_i2c.async_probe=1 can.stats_timer=0 slub_debug=- allow_file_spec_access android_arch_task_struct_size=512";
+		bootargs = "console=ttyMSM0,115200n8 loglevel=8 kpti=0 log_buf_len=256K kernel.panic_on_rcu_stall=1 swiotlb=noforce loop.max_part=7 cgroup_disable=pressure cgroup.memory=nokmem,nosocket pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 cpufreq.default_governor=performance pelt=8 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 irqaffinity=0-3 ftrace_dump_on_oops pstore.compress=none fsa4480_i2c.async_probe=1 can.stats_timer=0 slub_debug=- allow_file_spec_access android_arch_task_struct_size=512";
 		stdout-path = "serial0:115200n8";
 	};
 
@@ -840,10 +840,6 @@
 		mbox-names = "tx";
 		shmem = <&cpu_scp_lpri>;
 
-		scmi_memlat: protocol@80 {
-			reg = <0x80>;
-			#clock-cells = <1>;
-		};
 
 		scmi_plh: protocol@81 {
 			reg = <0x81>;
@@ -1499,16 +1495,18 @@
 
 	cache-controller@19200000 {
 		compatible = "qcom,waipio-llcc", "qcom,llcc-v21";
-		reg = <0x19200000 0x58000>,
-			<0x19280000 0x58000>,
-			<0x19300000 0x58000>,
-			<0x19380000 0x58000>,
-			<0x19A00000 0x58000>;
+		reg = <0x19200000 0x80000>,
+			<0x19600000 0x80000>,
+			<0x19300000 0x80000>,
+			<0x19700000 0x80000>,
+			<0x19A00000 0x80000>,
+			<0x19C00000 0x80000>;
 		reg-names = "llcc0_base",
 			"llcc1_base",
 			"llcc2_base",
 			"llcc3_base",
-			"llcc_broadcast_base";
+			"llcc_broadcast_or_base",
+			"llcc_broadcast_and_base";
 		interrupts = <GIC_SPI 266 IRQ_TYPE_LEVEL_HIGH>;
 		cap-based-alloc-and-pwr-collapse;
 
@@ -2352,20 +2350,26 @@
 		compatible = "qcom,rpmh-rsc";
 		reg = <0xaf20000 0x10000>;
 		reg-names = "drv-0";
+		qcom,drv-count = <1>;
 		interrupts = <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>;
 		clocks = <&dispcc DISP_CC_MDSS_RSCC_AHB_CLK>;
-		qcom,drv-count = <1>;
-		qcom,tcs-offset = <0x1c00>;
-		qcom,drv-id = <0>;
-		qcom,tcs-config = <ACTIVE_TCS    0>,
-				  <SLEEP_TCS     1>,
-				  <WAKE_TCS      1>,
-				  <CONTROL_TCS   0>,
-				  <FAST_PATH_TCS 0>;
 
-		disp_bcm_voter: bcm_voter {
-			compatible = "qcom,bcm-voter";
-			qcom,tcs-wait = <QCOM_ICC_TAG_AMC>;
+		disp_rsc_drv0: drv@0 {
+			qcom,tcs-offset = <0x1c00>;
+			qcom,drv-id = <0>;
+
+			channel@0 {
+				qcom,tcs-config = <ACTIVE_TCS    0>,
+						<SLEEP_TCS     1>,
+						<WAKE_TCS      1>,
+						<CONTROL_TCS   0>,
+						<FAST_PATH_TCS 0>;
+			};
+
+			disp_bcm_voter: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,tcs-wait = <QCOM_ICC_TAG_AMC>;
+			};
 		};
 	};
 
@@ -2742,6 +2746,7 @@
 
 	qcom,mem-buf-msgq {
 		compatible = "qcom,mem-buf-msgq";
+		qcom,msgq-names = "trusted_vm", "oem_vm";
 	};
 
 	qcom_ramoops {
