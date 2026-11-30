@@ -182,7 +182,7 @@
 	};
 
 	video_mem: video_region@9bb00000 {
-		reg = <0x0 0x9bb00000 0x0 0x800000>;
+		reg = <0x0 0x9bb00000 0x0 0x500000>;
 		no-map;
 	};
 
