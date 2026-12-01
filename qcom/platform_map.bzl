@@ -1294,6 +1294,7 @@ _platform_map = {
             {"name": "mahua-qcb-cologne-overlay.dtbo"},
             {"name": "mahua-idp-cologne-overlay.dtbo"},
             {"name": "mahua-rcm-cologne-overlay.dtbo"},
+            {"name": "mahua-crd-avf-pvm.dtbo"},
         ],
         "custom_dtbo_img_list": [
             {
@@ -1308,6 +1309,7 @@ _platform_map = {
                     "mahua-qcb-cologne-overlay.dtbo",
                     "mahua-idp-cologne-overlay.dtbo",
                     "mahua-rcm-cologne-overlay.dtbo",
+                    "mahua-crd-avf-pvm.dtbo",
                 ],
                 "config_file": "//soc-repo/arch/arm64/boot/dts/vendor:qcom/mahua_dtbo.config",
             },
