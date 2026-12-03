@@ -191,4 +191,65 @@
 			};
 		};
 	};
+
+	pmh0101-bcl-lvl0 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmh0101_bcl 5>;
+
+		trips {
+			bcl_lvl0: bcl-lvl0 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_lvl0 {
+				trip = <&bcl_lvl0>;
+				cooling-device = <&msm_gpu 0 1>,
+					<&cdsp_sw 0 4>;
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl1 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmh0101_bcl 6>;
+
+		trips {
+			bcl_lvl1: bcl-lvl1 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_lvl1 {
+				trip = <&bcl_lvl1>;
+				cooling-device = <&msm_gpu 0 2>;
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl2 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmh0101_bcl 7>;
+
+		trips {
+			bcl_lvl2: bcl-lvl2 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_gpu2 {
+				trip = <&bcl_lvl2>;
+				cooling-device = <&msm_gpu 0 3>;
+			};
+		};
+	};
 };

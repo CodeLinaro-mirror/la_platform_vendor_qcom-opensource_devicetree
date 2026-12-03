@@ -214,7 +214,7 @@ waipio-overlays-dtb-$(CONFIG_ARCH_DIWALI) += $(DIWALI_BOARDS) $(DIWALI_BASE_DTB)
 
 dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
 
-MALABAR_BASE_DTB += malabar.dtb malabar-4gb.dtb
+MALABAR_BASE_DTB += malabar.dtb malabar-4gb.dtb malabar-qmb.dtb
 MALABAR_APQ_BASE_DTB += malabarp.dtb
 
 MALABAR_BOARDS += \
@@ -230,6 +230,9 @@ MALABAR_BOARDS += \
 		malabar-mtp-4gb-overlay.dtbo \
 		malabar-cdp-emmc-overlay.dtbo \
 		malabar-mtp-emmc-overlay.dtbo \
+		malabar-mtp-wcn3950-emmc-overlay.dtbo \
+		malabar-mtp-wcn3950-smb1355-emmc-overlay.dtbo \
+		malabar-rcm-emmc-overlay.dtbo \
 		malabar-cdp-ufs3-overlay.dtbo \
 		malabar-mtp-ufs3-overlay.dtbo \
 		malabar-qrd-ufs3-overlay.dtbo
@@ -902,7 +905,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_WAIPIO), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
-waipio_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += waipio-vm-cdp.dtb\
+waipio_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += waipio-vm-cdp.dtb \
                                 waipio-vm-mtp.dtb \
                                 waipio-vm-rumi.dtb \
                                 waipio-vm-qrd.dtb
@@ -1082,9 +1085,11 @@ SECA_LA_GVM_BOARDS += \
 SECA_LA_GVM_BASE_DTB += seca-sdp8-vm-la.dtb
 
 SECA_MULTI_GVM_BOARDS += \
-		seca-sdp8-vm-lv-mt-overlay.dtbo
+		seca-sdp8-vm-lv-mt-overlay.dtbo \
+		seca-sdp8-vm-la-mt-overlay.dtbo
 
-SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb
+SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb \
+			seca-sdp8-vm-la-mt.dtb
 
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(call add-overlays, $(SA8797P_LA_GVM_BOARDS),$(SA8797P_LA_GVM_BASE_DTB)) \
@@ -1230,6 +1235,12 @@ autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(LEMANS_GH_LA_GVM_FLEX_QAM_BOARDS) $(LEMANS_GH_LA_GVM_FLEX_QAM_BASE_DTB)
 
 dtb-y += $(autogvm-dtb-y) $(autogvm-overlays-dtb-y)
+endif
+endif
+
+ifneq ($(filter y, $(CONFIG_ARCH_LEMANS) $(CONFIG_ARCH_MONACO_AUTO) $(CONFIG_ARCH_NORD)),)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+dtb-y += autogvm-overlay.dtbo
 endif
 endif
 

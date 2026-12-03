@@ -30,7 +30,7 @@
 	#size-cells = <2>;
 
 	chosen {
-		bootargs = "android_arch_task_struct_size=512 firmware_class.path=/vendor/firmware_mnt/image pcie_ports=compat irqaffinity=0-5 pcie_aspm=off kvm-arm.ffa-unmap-on-lend kvm-arm.mode=protected kvm-arm.protected_modules=pkvm-geni.ko,pkvm-smc-filter.ko,qcom_smmu_v2_v3_dispatcher.ko,rpmh-regulator.ko,clk-rpmh.ko,gcc-glymur.ko,gpucc-glymur.ko,gxclkctl-kaanapali.ko cpufreq.default_governor=performance iommu.strict=0";
+		bootargs = "android_arch_task_struct_size=512 firmware_class.path=/vendor/firmware_mnt/image pcie_ports=compat irqaffinity=0-5 pcie_aspm=off kvm-arm.ffa-unmap-on-lend kvm-arm.mode=protected kvm-arm.protected_modules=pkvm-geni.ko,pkvm-smc-filter.ko,qcom_smmu_v2_v3_dispatcher.ko,rpmh-regulator.ko,clk-rpmh.ko,gcc-glymur.ko,gpucc-glymur.ko,gxclkctl-kaanapali.ko cpufreq.default_governor=performance iommu.strict=0 nosocid";
 	};
 
 	aliases: aliases {
@@ -2375,7 +2375,7 @@
 		qcom,subsys-name = "soccp";
 
 		battery_charger: battery-charger {
-			compatible = "qcom,canoe-battery-charger";
+			compatible = "qcom,mahua-battery-charger";
 		};
 
 		ucsi: ucsi-glink {
@@ -2385,6 +2385,10 @@
 		altmode: altmode-glink {
 			compatible = "qcom,altmode-glink";
 			#altmode-cells = <1>;
+		};
+
+		rtc_glink: qcom,rtc-glink {
+			compatible = "qcom,rtc-glink";
 		};
 	};
 
@@ -3759,7 +3763,7 @@
 
 		usb_mp: usb@a4f8800 {
 			compatible = "qcom,glymur-dwc3-mp",
-				     "qcom,dwc3";
+				     "qcom,dwc3-mp";
 			reg = <0x0 0xa4f8800 0x0 0x400>;
 
 			clocks = <&gcc GCC_CFG_NOC_USB3_MP_AXI_CLK>,
@@ -3795,6 +3799,10 @@
 					<&hsc_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_MP>;
 			interconnect-names = "usb-ddr",
 					"apps-usb";
+
+			qcom,use-eusb2-phy;
+
+			wakeup-source;
 
 			#address-cells = <2>;
 			#size-cells = <2>;
