@@ -15,6 +15,10 @@
 		/delete-node/ qcom,display;
 		/delete-node/ qcom,secure_display;
 	};
+
+	msm_gpu: qcom,kgsl-3d0@5900000 {
+		qcom,disable-preemption;
+	};
 };
 
 /delete-node/ &cdsp_pas;
