@@ -903,6 +903,18 @@ dtb-y += $(canoe_tuivm-dtb-y)
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_WAIPIO), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+waipio_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += waipio-vm-cdp.dtb \
+                                waipio-vm-mtp.dtb \
+                                waipio-vm-rumi.dtb \
+                                waipio-vm-qrd.dtb
+
+dtb-y += $(waipio_tuivm-dtb-y)
+
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_LEMANS_QCVIRTIO), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 
@@ -1061,9 +1073,11 @@ SECA_LA_GVM_BOARDS += \
 SECA_LA_GVM_BASE_DTB += seca-sdp8-vm-la.dtb
 
 SECA_MULTI_GVM_BOARDS += \
-		seca-sdp8-vm-lv-mt-overlay.dtbo
+		seca-sdp8-vm-lv-mt-overlay.dtbo \
+		seca-sdp8-vm-la-mt-overlay.dtbo
 
-SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb
+SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb \
+			seca-sdp8-vm-la-mt.dtb
 
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(call add-overlays, $(SA8797P_LA_GVM_BOARDS),$(SA8797P_LA_GVM_BASE_DTB)) \

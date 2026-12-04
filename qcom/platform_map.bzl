@@ -29,6 +29,7 @@ _platform_map = {
             {"name": "sa8797p-sdp8-vm-lv-mt.dtb"},
             {"name": "seca-sdp8-vm-la.dtb"},
             {"name": "seca-sdp8-vm-lv-mt.dtb"},
+            {"name": "seca-sdp8-vm-la-mt.dtb"},
             {"name": "lemans-vm-la-mt.dtb"},
             {"name": "lemans-vm-la1-mt.dtb"},
             {"name": "sa8255p-sdp8-vm-la.dtb"},
@@ -70,6 +71,7 @@ _platform_map = {
             {"name": "sa8797p-sdp8-vm-lv-mt-overlay.dtbo"},
             {"name": "seca-sdp8-vm-la-overlay.dtbo"},
             {"name": "seca-sdp8-vm-lv-mt-overlay.dtbo"},
+            {"name": "seca-sdp8-vm-la-mt-overlay.dtbo"},
             {"name": "lemans-vm-la-mt-overlay.dtbo"},
             {"name": "lemans-vm-la1-mt-overlay.dtbo"},
             {"name": "sa8255p-sdp8-vm-la-overlay.dtbo"},
@@ -819,6 +821,15 @@ _platform_map = {
             {"name": "malabar-oemvm-qrd-overlay.dtbo"},
             {"name": "malabar-oemvm-rcm-overlay.dtbo"},
             {"name": "malabar-oemvm-cdp-overlay.dtbo"},
+        ],
+    },
+    "waipio-tuivm": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "waipio-vm-cdp.dtb"},
+            {"name": "waipio-vm-mtp.dtb"},
+            {"name": "waipio-vm-qrd.dtb"},
+            {"name": "waipio-vm-rumi.dtb"},
         ],
     },
     "gen3auto": {

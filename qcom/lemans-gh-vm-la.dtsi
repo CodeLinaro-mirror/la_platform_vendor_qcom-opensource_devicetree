@@ -28,7 +28,7 @@
 
 	chosen {
 		bootargs = "nokaslr log_buf_len=1M ufshcd-core.use_mcq_mode=n driver_async_probe=arm-scmi pcie_pme=nomsi fw_devlink.strict=1";
-		bootconfig = "androidboot.dtbo_idx=1";
+		bootconfig = "androidboot.dtbo_idx=1","androidboot.ddr_size=32GB";
 	};
 
 	reserved_memory: reserved-memory {
@@ -90,6 +90,11 @@
 		qupv3_2_shared_iomem: qupv3_2_sh_iomem {
 			no-map;
 			qcom,label = <0x81>;
+		};
+
+		tcsr_shared_iomem: tcsr_sh_iomem {
+			no-map;
+			qcom,label = <0x82>;
 		};
 
 		gptp_timedata_mem: gptp_timedata_region {
