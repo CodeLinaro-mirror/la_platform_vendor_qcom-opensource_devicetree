@@ -400,7 +400,6 @@
 		dma-coherent;
 		ranges;
 		status = "ok";
-		required-subnodes = <&qupv3_se4_i2c &qupv3_se4_spi>;
 
 		/* I2C SE */
 		qupv3_se4_i2c: i2c@990000 {
