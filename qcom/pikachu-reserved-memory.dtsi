@@ -211,8 +211,8 @@
 		no-map;
 	};
 
-	soccp_mem: soccp_region@a2180000 {
-		reg = <0x0 0xa2180000 0x0 0x400000>;
+	soccp_mem: soccp_region@a2380000 {
+		reg = <0x0 0xa2380000 0x0 0x200000>;
 		no-map;
 	};
 
@@ -246,7 +246,12 @@
 	/* Linux kernel image is loaded at 0xa8000000 */
 
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@d74e0000 {
-		reg = <0x0 0xd74e0000 0x0 0x520000>;
+		reg = <0x0 0xd74e0000 0x0 0x400000>;
+		no-map;
+	};
+
+	dare_tags_mem: dare_tags_region@d78e0000 {
+		reg = <0x0 0xd78e0000 0x0 0x120000>;
 		no-map;
 	};
 
