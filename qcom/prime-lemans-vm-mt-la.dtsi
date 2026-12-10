@@ -27,6 +27,14 @@
 					"modem_b", "bluetooth_b", "boot_b",
 					"dtbo_b", "dsp_b", "vendor_boot_b",
 					"vendor_boot_a", "init_boot_b", "init_boot_a";
+			/* virtio-mmio base of each rename-dev disk, same order */
+			rename-dev-addr = /bits/ 64 <0x1c0b0000 0x1c0e0000 0x1c0f0000
+					0x1c100000 0x1c110000 0x1c120000
+					0x1c130000 0x1c140000 0x1c410000
+					0x1c170000 0x1c180000 0x1c210000
+					0x1c220000 0x1c230000 0x1c240000
+					0x1c250000 0x1c260000 0x1c280000
+					0x1c290000 0x1c310000 0x1c320000>;
 		};
 	};
 };
