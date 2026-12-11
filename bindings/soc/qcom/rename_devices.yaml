@@ -22,6 +22,16 @@ properties:
   rename-dev:
     description: New name of the disk or to set for disks respectively.
 
+  rename-dev-addr:
+    $ref: /schemas/types.yaml#/definitions/uint64-array
+    description: |
+      Optional. MMIO base address of the virtio-mmio device backing each
+      disk, one entry per rename-dev entry and in the same order. When
+      present, a disk is renamed to the rename-dev entry whose address
+      matches its virtio-mmio transport, so the result does not depend on
+      vdX probe order. A disk whose address is not listed is left
+      unrenamed. When absent, disks are renamed by vdX index (legacy).
+
 additionalProperties: false
 
 required:
@@ -41,6 +51,15 @@ examples:
                         "misc", "vbmeta_a", "vbmeta_b",
                         "boot_a", "boot_b", "dtbo_a",
                         "dtbo_b", "dsp_a", "dsp_b";
+      };
+    };
+  - |
+    rename_devices {
+      compatible = "qcom,rename-devices";
+      rename_blk {
+        device-type = "block";
+        rename-dev = "super", "userdata", "metadata";
+        rename-dev-addr = /bits/ 64 <0x1c0b0000 0x1c0e0000 0x1c0f0000>;
       };
     };
 
