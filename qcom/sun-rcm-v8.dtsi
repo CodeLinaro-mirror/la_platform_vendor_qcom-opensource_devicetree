@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include "sun-rcm.dtsi"
@@ -11,4 +11,11 @@
 	periph-5a7-supply = <&S5F>;
 	/delete-property/ periph-5aa-supply; /* S6F */
 	periph-5b0-supply = <&S8F_LEVEL>;
+};
+
+&pcie0 {
+	/* RCM has no QPS615; restore the generic PCIe configuration. */
+	msi-map = <0x0 &gic_its 0x1400 0x1>,
+		<0x100 &gic_its 0x1401 0x1>;
+	qcom,drv-name = "cesta";
 };
