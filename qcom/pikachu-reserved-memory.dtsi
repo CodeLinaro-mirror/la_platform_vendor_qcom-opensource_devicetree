@@ -207,7 +207,7 @@
 	};
 
 	adsp_mem: adsp_region@9dc00000 {
-		reg = <0x0 0x9dc00000 0x0 0x3380000>;
+		reg = <0x0 0x9dc00000 0x0 0x3700000>;
 		no-map;
 	};
 
