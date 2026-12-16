@@ -11,7 +11,3 @@
 	compatible = "qcom,pikachus";
 	qcom,msm-id = <784 0x10000>;
 };
-
-&adsp_pas {
-	firmware-name = "adsp2.mdt", "adsp2_dtb.mdt";
-};
