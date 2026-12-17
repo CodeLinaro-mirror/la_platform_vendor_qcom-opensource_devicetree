@@ -2610,8 +2610,8 @@
 		qcom,vmid = <3>;
 	};
 
-	trust_ui_vm: qcom,trust_ui_vm@e55fc000 {
-		reg = <0xe55fc000 0x104000>;
+	trust_ui_vm: qcom,trust_ui_vm@e5bfc000 {
+		reg = <0xe5bfc000 0x104000>;
 		vm_name = "trustedvm";
 		shared-buffers = <&trust_ui_vm_vblk0_ring &trust_ui_vm_swiotlb>;
 	};
