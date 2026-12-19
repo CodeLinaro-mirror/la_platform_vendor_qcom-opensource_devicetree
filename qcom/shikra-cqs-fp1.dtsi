@@ -6,6 +6,7 @@
 #include "shikra-cqs.dtsi"
 #include "shikra-lite-thermal.dtsi"
 #include "shikra-pmic-overlay-pm4125.dtsi"
+#include "shikra-sensing-hub.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Shikra CQS FP1 SoC";

@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+&aliases {
+	i2c6 = &i2c6;
+	i2c8 = &i2c7;
+};
+
+&qupv3_id_0 {
+	status = "okay";
+};
+
+&gpi_dma0 {
+	status = "okay";
+};
+
+&i2c6 {
+	status = "okay";
+	qcom,irq-affinity-cpu = <&CPU3>;
+};
+
+&i2c7 {
+	status = "okay";
+	qcom,irq-affinity-cpu = <&CPU3>;
+};
+
+/ {
+	qsh_bridge: qsh-bridge {
+		compatible = "qcom,qsh-bridge";
+		status = "okay";
+		sensors-vdd-cq-supply = <&L15A>;
+		sensors-vddio-cq-supply = <&L17A>;
+		sensors-vdd-iq-supply = <&S4A>;
+		power-rails {
+			sensors_vdd_cq {
+				qcom,rail-name = "sensors_vdd_cq";
+				qcom,pam-mode-count = <3>;
+				qcom,supply-name = "sensors-vdd-cq";
+
+				mode-config {
+					pam-modes {
+						generic_off {
+							qcom,voltage-microvolt = <1800000>;
+							qcom,enable = <0>;
+							qcom,load-microamp = <0>;
+						};
+
+						generic_standby {
+							qcom,voltage-microvolt = <1800000>;
+							qcom,enable = <1>;
+							qcom,load-microamp = <0>;
+						};
+
+						generic_active {
+							qcom,voltage-microvolt = <1800000>;
+							qcom,enable = <1>;
+							qcom,load-microamp = <200000>;
+						};
+					};
+				};
+			};
+
+			sensors_vddio_cq {
+				qcom,rail-name = "sensors_vddio_cq";
+				qcom,pam-mode-count = <3>;
+				qcom,supply-name = "sensors-vddio-cq";
+
+				mode-config {
+					pam-modes {
+						generic_off {
+							qcom,voltage-microvolt = <3000000>;
+							qcom,enable = <0>;
+							qcom,load-microamp = <0>;
+						};
+
+						generic_standby {
+							qcom,voltage-microvolt = <3000000>;
+							qcom,enable = <1>;
+							qcom,load-microamp = <0>;
+						};
+
+						generic_active {
+							qcom,voltage-microvolt = <3000000>;
+							qcom,enable = <1>;
+							qcom,load-microamp = <200000>;
+						};
+					};
+				};
+			};
+
+			sensors_vdd_iq {
+				qcom,rail-name = "sensors_vdd_iq";
+				qcom,pam-mode-count = <3>;
+				qcom,supply-name = "sensors-vdd-iq";
+
+				mode-config {
+					pam-modes {
+						generic_off {
+							qcom,voltage-microvolt = <1200000>;
+							qcom,enable = <0>;
+							qcom,load-microamp = <0>;
+						};
+
+						generic_standby {
+							qcom,voltage-microvolt = <1200000>;
+							qcom,enable = <1>;
+							qcom,load-microamp = <0>;
+						};
+
+						generic_active {
+							qcom,voltage-microvolt = <1200000>;
+							qcom,enable = <1>;
+							qcom,load-microamp = <200000>;
+						};
+					};
+				};
+			};
+		};
+	};
+};
