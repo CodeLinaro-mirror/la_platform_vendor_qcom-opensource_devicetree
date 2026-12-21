@@ -623,11 +623,6 @@
 			no-map;
 		};
 
-		wlan_msa_mem: wlan-msa@85380000 {
-			reg = <0x0 0x85380000 0x0 0xc00000>;
-			no-map;
-		};
-
 		adsp_boot_dtb_mem: adsp-boot-dtb@866c0000 {
 			reg = <0x0 0x866c0000 0x0 0x40000>;
 			no-map;
@@ -690,11 +685,6 @@
 
 		reserved-region@8f000000 {
 			reg = <0x0 0x8f000000 0x0 0xa00000>;
-			no-map;
-		};
-
-		wpss_mem: wpss@8fa00000 {
-			reg = <0x0 0x8fa00000 0x0 0x1900000>;
 			no-map;
 		};
 
@@ -3155,7 +3145,7 @@
 		/* QRTR MHI entry for SDX35 */
 		qcom,qrtr-mhi-cnss3 {
 			compatible = "qcom,qrtr-mhi";
-			qcom,dev-id = <0x110a>;
+			qcom,dev-id = <0x011a>;
 			qcom,net-id = <0>;
 			qcom,low-latency;
 		};

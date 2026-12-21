@@ -29,11 +29,11 @@
 	alt_sleep_clk {
 		alt_sleep_clk_default: alt_sleep_clk_default {
 			pins = "gpio11";
-			function = "func1";
-			input-enable;
-			output-disable;
+			function = "func2";
+			input-disable;
+			output-enable;
 			bias-disable;
-			power-source = <0>;
+			power-source = <1>;
 		};
 	};
 };

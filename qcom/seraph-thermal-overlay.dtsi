@@ -24,16 +24,6 @@
 				trip = <&bcl_lvl0>;
 				cooling-device = <&cpu_2_3_pause 0 1>;
 			};
-
-			vph_cdsp0 {
-				trip = <&bcl_lvl0>;
-				cooling-device = <&cdsp_sw 0 2>;
-			};
-
-			vph_gpu0 {
-				trip = <&bcl_lvl0>;
-				cooling-device = <&msm_gpu 0 2>;
-			};
 		};
 	};
 
@@ -55,16 +45,6 @@
 				trip = <&bcl_lvl1>;
 				cooling-device = <&cpu4_pause 0 1>;
 			};
-
-			vph_cdsp1 {
-				trip = <&bcl_lvl1>;
-				cooling-device = <&cdsp_sw 0 4>;
-			};
-
-			vph_gpu1 {
-				trip = <&bcl_lvl1>;
-				cooling-device = <&msm_gpu 0 4>;
-			};
 		};
 	};
 
@@ -82,14 +62,9 @@
 		};
 
 		cooling-maps {
-			vph_cdsp2 {
+			vph_cpu_4 {
 				trip = <&bcl_lvl2>;
-				cooling-device = <&cdsp_sw 0 THERMAL_NO_LIMIT>;
-			};
-
-			vph_gpu2 {
-				trip = <&bcl_lvl2>;
-				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+				cooling-device = <&cpu4_pause 0 1>;
 			};
 		};
 	};

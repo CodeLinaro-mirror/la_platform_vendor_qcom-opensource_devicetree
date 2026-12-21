@@ -17,7 +17,7 @@
 
 	chosen {
 		bootargs = "console=hvc0 root=/dev/ram rw rootwait nokaslr log_buf_len=1M ufshcd-core.use_mcq_mode=n kpti=0 loglevel=8 printk.devkmsg=on maxcpus=8 driver_async_probe=arm-scmi fw_devlink.strict=1 iommu.strict=0";
-		bootconfig = "androidboot.fstab_suffix=hgy.seca.qcom","androidboot.dtbo_idx=34";
+		bootconfig = "androidboot.fstab_suffix=hgy.seca.qcom","androidboot.dtbo_idx=0";
 	};
 
 	reserved_memory: reserved-memory {
@@ -202,30 +202,30 @@
 				core1 {
 					cpu = <&CPU1>;
 				};
+
+				core2 {
+					cpu = <&CPU2>;
+				};
+
+				core3 {
+					cpu = <&CPU3>;
+				};
+
+				core4 {
+					cpu = <&CPU4>;
+				};
+
+				core5 {
+					cpu = <&CPU5>;
+				};
 			};
 
 			cluster1 {
 				core0 {
-					cpu = <&CPU2>;
-				};
-
-				core1 {
-					cpu = <&CPU3>;
-				};
-
-				core2 {
-					cpu = <&CPU4>;
-				};
-
-				core3 {
-					cpu = <&CPU5>;
-				};
-
-				core4 {
 					cpu = <&CPU6>;
 				};
 
-				core5 {
+				core1 {
 					cpu = <&CPU7>;
 				};
 			};
@@ -352,6 +352,10 @@
 		qcom,dev-name = "bootloader_a";
 	};
 
+	virtio_blk_gvminfo {
+		qcom,dev-name = "gvminfo";
+	};
+
 	virtio_mmio_i2c_9 {
 		virtio_i2c_9: virtio_i2c_9@0 {
 			compatible = "virtio,device22";
@@ -421,9 +425,10 @@
 				qcom,label = <0x1>;
 			};
 
+			/* VBLK gvminfo device */
 			virtio-mmio@0 {
 				vdevice-type = "virtio-mmio";
-				generate = "/virtio-mmio";
+				patch = "/virtio_blk_gvminfo";
 				peer-default;
 				vqs-num = <0x1>;
 				push-compatible = "virtio,mmio";
@@ -1322,7 +1327,7 @@
 			vsmmu@15e00000 {
 				vdevice-type = "vsmmu-v2";
 				smmu-handle = <0x15e00000>;
-				num-cbs = <0x1>;
+				num-cbs = <0x2>;
 				num-smrs = <0xc>;
 				patch = "/soc/apps-smmu@15e00000";
 			};
@@ -1916,6 +1921,46 @@
 	logbuf: qcom,logbuf-vendor-hooks {
 		compatible = "qcom,logbuf-vendor-hooks";
 	};
+
+	sdhc_4_dma_resv: sdhc_4_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC4 buffers to the 256 MB region
+		 * from 0x40000000 - 0x4fffffff.
+		 */
+		iommu-addresses = <&sdhc_4 0x0 0x40000000>,
+		<&sdhc_4 0x50000000 0xb0000000>;
+	};
+
+	sdhc_4: sdhci@00b84000 {
+		compatible = "qcom,sa7255-sdhci";
+
+		reg = <0x00b84000 0x1000>;
+		reg-names = "hc";
+
+		interrupts = <GIC_SPI 261 IRQ_TYPE_LEVEL_HIGH>,
+		<GIC_SPI 227 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "hc_irq", "pwr_irq";
+
+		bus-width = <4>;
+
+		no-sd;
+		no-mmc;
+		non-removable;
+
+		cap-sd-highspeed;
+		no-1-8-v;
+		max-frequency = <50000000>;
+
+		memory-region = <&sdhc_4_dma_resv>;
+		iommus = <&apps_smmu_0 0x1380 0x0>;
+		qcom,iommu-dma = "fastmap";
+		dma-coherent;
+
+		power-domains = <&scmi_power 24>, <&scmi_perf 6>;
+		power-domain-names = "power", "perf";
+		status = "okay";
+	};
+
 };
 
 &remoteproc_cdsp_glink {

@@ -93,6 +93,8 @@
 		0x0 0x9307000 0x0 0x9307000 0x0 0x1000 0x0
 		/* 2nd UFS region */
 		0x0 0x1D80000 0x0 0x1D80000 0x0 0x40000 0x0
+		/* SDHC4 region */
+		0x0 0x00b84000 0x0 0x00b84000 0x0 0x1000 0x0
 	>;
 
 	gic-irq-ranges = <
@@ -113,6 +115,17 @@
 		950 950
 		/* EMAC 1 */
 		852 852
+		/* EMAC 1 per-channel tx/rx IRQs */
+		775 775
+		776 776
+		761 761
+		762 762
+		763 763
+		764 764
+		765 765
+		766 766
+		767 767
+		768 768
 		/* GPU 0 GMU */
 		676 676
 		/* PCIE2 GIC IRQs */
@@ -141,10 +154,13 @@
 		491 491
 		/*2nd UFS */
 		4463 4463
+		/* SDHC4 IRQ */
+		293 293
+		259 259
 	>;
 
 	vcpus {
-		affinity-map = <0x4 0x5 0x8 0x9 0xa 0xb 0xc 0xd>;
+		affinity-map = <0xd 0xc 0xb 0xa 0x9 0x8 0x5 0x4>;
 	};
 };
 
@@ -190,14 +206,14 @@
 		compatible = "nxp,eusb2-repeater";
 		reg = <0x4f>;
 		qcom,param-override-seq = <0x2 0x7
-					0x62 0x8>;
+					0x64 0x8>;
 	};
 
 	eusb2_repeater_usb2: eusb2_repeater@4b {
 		compatible = "nxp,eusb2-repeater";
 		reg = <0x4b>;
 		qcom,param-override-seq = <0x2 0x7
-					0x62 0x8>;
+					0x64 0x8>;
 	};
 };
 

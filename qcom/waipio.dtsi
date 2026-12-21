@@ -26,7 +26,7 @@
 	#size-cells = <2>;
 
 	chosen: chosen {
-		bootargs = "console=ttyMSM0,115200n8 loglevel=8 kpti=0 log_buf_len=256K kernel.panic_on_rcu_stall=1 swiotlb=noforce loop.max_part=7 cgroup.memory=nokmem,nosocket pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 cpufreq.default_governor=performance pelt=8 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 irqaffinity=0-3 ftrace_dump_on_oops pstore.compress=none fsa4480_i2c.async_probe=1 can.stats_timer=0 slub_debug=- allow_file_spec_access android_arch_task_struct_size=512";
+		bootargs = "console=ttyMSM0,115200n8 loglevel=6 kpti=0 log_buf_len=256K kernel.panic_on_rcu_stall=1 swiotlb=noforce loop.max_part=7 cgroup_disable=pressure cgroup.memory=nokmem,nosocket pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 cpufreq.default_governor=performance pelt=8 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 irqaffinity=0-3 ftrace_dump_on_oops pstore.compress=none fsa4480_i2c.async_probe=1 can.stats_timer=0 slub_debug=- allow_file_spec_access android_arch_task_struct_size=512";
 		stdout-path = "serial0:115200n8";
 	};
 
@@ -508,9 +508,9 @@
 		reg = <0x0 0xe0a00000 0x0 0x100000>;
 	};
 
-	trust_ui_vm_mem: trust_ui_vm_region@e0b00000 {
+	trust_ui_vm_mem: trust_ui_vm_region@e0c00000 {
 		no-map;
-		reg = <0x0 0xe0b00000 0x0 0x4af3000>;
+		reg = <0x0 0xe0c00000 0x0 0x49f3000>;
 	};
 
 	trust_ui_vm_qrtr: trust_ui_vm_qrtr@e55f3000 {
@@ -840,10 +840,6 @@
 		mbox-names = "tx";
 		shmem = <&cpu_scp_lpri>;
 
-		scmi_memlat: protocol@80 {
-			reg = <0x80>;
-			#clock-cells = <1>;
-		};
 
 		scmi_plh: protocol@81 {
 			reg = <0x81>;
@@ -1212,46 +1208,16 @@
 		};
 	};
 
-	qcom,guestvm_loader@e0b00000 {
-		compatible = "qcom,guestvm-loader";
-		qcom,pas-id = <28>;
-		qcom,isolate-cpus;
-		qcom,vmid = <45>;
-		qcom,firmware-name = "trustedvm";
-		qcom,reserved-cpus = <0x5>, <0x6>;
-		qcom,unisolate-timeout-ms = <12000>;
-		memory-region = <&trust_ui_vm_mem>;
-	};
-
-	qcom,guestvm_loader@e0600000 {
-		compatible = "qcom,guestvm-loader";
-		qcom,pas-id = <35>;
-		qcom,vmid = <50>;
-		qcom,firmware-name = "cpusys_vm";
-		memory-region = <&cpusys_vm_mem>;
-	};
-
 	tlmm-vm-mem-access {
 		compatible = "qcom,tlmm-vm-mem-access";
 		qcom,master;
-		tlmm-vm-gpio-list = <365 366 367 368 301 305 387 388 317 318 319 320 321 322>;
-	};
-
-	qcom,gh_vm_loader_sec@e0b00000 {
-		compatible = "qcom,gh-vm-loader-sec";
-		qcom,pas-id = <28>;
-		qcom,vmid = <45>;
-		qcom,firmware-name = "trustedvm";
-		memory-region = <&trust_ui_vm_mem>;
-	};
-
-	qcom,gh_vm_loader_sec@e0600000 {
-		compatible = "qcom,gh-vm-loader-sec";
-		qcom,pas-id = <35>;
-		qcom,vmid = <50>;
-		qcom,firmware-name = "cpusys_vm";
-		qcom,no-shutdown;
-		memory-region = <&cpusys_vm_mem>;
+		tuivm {
+			qcom,label = <0x08>;
+			qcom,vmid = <45>;
+			tlmm-vm-gpio-list = <&tlmm 64 0 &tlmm 65 0 &tlmm 66 0 &tlmm 67 0 &tlmm 0 0
+						&tlmm 4 0 &tlmm 86 0 &tlmm 87 0 &tlmm 16 0 &tlmm 17 0
+						&tlmm 18 0 &tlmm 19 0 &tlmm 20 0 &tlmm 21 0>;
+		};
 	};
 
 	ssc_sensors: qcom,msm-ssc-sensors {
@@ -2772,6 +2738,7 @@
 	};
 
 	bluetooth: bt_qca6490 {
+		compatible = "qcom,qca6490";
 		pinctrl-names = "default";
 		pinctrl-0 = <&bt_en_sleep>;
 		qcom,bt-reset-gpio = <&tlmm 81 0>; /* BT_EN */
@@ -3137,10 +3104,27 @@
 		shared-buffers = <&trust_ui_vm_vblk0_ring &trust_ui_vm_swiotlb>;
 	};
 
-	qcom,virtio_backend@0 {
-		compatible = "qcom,virtio_backend";
+	trust_ui_vm_virt_be0: trust_ui_vm_virt_be0@11 {
 		qcom,vm = <&trust_ui_vm>;
 		qcom,label = <0x11>;
+	};
+
+	gh-secure-vm-loader@0 {
+		compatible = "qcom,gh-secure-vm-loader";
+		qcom,pas-id = <28>;
+		qcom,vmid = <45>;
+		qcom,firmware-name = "trustedvm";
+		memory-region = <&trust_ui_vm_mem>;
+		virtio-backends = <&trust_ui_vm_virt_be0>;
+	};
+
+	gh-secure-vm-loader@1 {
+		compatible = "qcom,gh-secure-vm-loader";
+		qcom,pas-id = <35>;
+		qcom,vmid = <50>;
+		qcom,firmware-name = "cpusys_vm";
+		qcom,no-shutdown;
+		memory-region = <&cpusys_vm_mem>;
 	};
 
 	qcom,qbt_handler {

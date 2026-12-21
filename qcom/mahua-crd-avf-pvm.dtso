@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	// host node describes physical devices and IOMMUs, and wouldn't be applied to VM DT
+	host {
+		#address-cells = <2>;
+		#size-cells = <2>;
+	};
+};
+
+// Beginning of the assignable devices. Assigned devices would be applied to VM DT
+// AVF only allows to overlay to root node
+&{/} {
+};

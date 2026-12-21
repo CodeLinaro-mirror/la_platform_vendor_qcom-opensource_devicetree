@@ -176,6 +176,35 @@
 			};
 		};
 	};
+
+	connector@2 {
+		compatible = "usb-c-connector";
+		reg = <2>;
+
+		power-role = "dual";
+		data-role = "dual";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				pmic_glink_hs_in2: endpoint {
+					remote-endpoint = <&usb_ss2_dwc3_hs>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				pmic_glink_ss_in2: endpoint {
+					remote-endpoint = <&usb_ss2_qmpphy_out>;
+				};
+			};
+		};
+	};
 };
 
 &tlmm {
@@ -240,6 +269,34 @@
 
 &usb_ss1_dwc3_hs {
 	remote-endpoint = <&pmic_glink_hs_in1>;
+};
+
+&smb2370_2_eusb2_repeater {
+	status = "okay";
+	vdd18-supply = <&L15B_E0>;
+	vdd3-supply = <&L7B_E0>;
+};
+
+&usb2_phy_2 {
+	phys = <&smb2370_2_eusb2_repeater>;
+	status = "okay";
+};
+
+&usb3_phy_2 {
+	status = "okay";
+};
+
+&usb_ss2 {
+	status = "okay";
+	usb-role-switch;
+};
+
+&usb_ss2_qmpphy_out {
+	remote-endpoint = <&pmic_glink_ss_in2>;
+};
+
+&usb_ss2_dwc3_hs {
+	remote-endpoint = <&pmic_glink_hs_in2>;
 };
 
 &regulator_ocp_notifier {
@@ -372,4 +429,16 @@
 
 &usb4 {
 	status = "okay";
+};
+
+&usb_audio_qmi_dev {
+	status = "okay";
+};
+
+&{/} {
+	/* Devices assignable to a protected VM, as <phandle group_id> pairs. */
+	pkvm_assignable_devices {
+		compatible = "pkvm,device-assignment";
+		devices = <>;
+	};
 };

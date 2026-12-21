@@ -588,11 +588,23 @@
 	};
 };
 
+/* M.2 Key E slot 3.3V rail, shared by BT and WLAN */
+&soc {
+	vreg_3p3_keye: regulator-keye {
+		compatible = "regulator-fixed";
+		regulator-name = "vreg_3p3_keye";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&expander1 6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
 &pcie0 {
 	status = "ok";
 
-	pcie-i2c-phandle = <&i2c3>;
 	qcom,no-client-based-bw-voting;
+	vreg-1p2-supply = <&L12A>;
 
 	iommu-map = <0x0 &apps_smmu 0x0800 0x1>,
 		<0x100 &apps_smmu 0x0801 0x1>,
@@ -607,36 +619,6 @@
 
 &pcie0_msi {
 	status = "ok";
-};
-
-&pcie0_rp {
-	#address-cells = <5>;
-	#size-cells = <0>;
-	/* BDF 1.0.0 */
-	pcie1_bus1_dev0_fn0: pcie1_bus1_dev0_fn0 {
-		reg = <0 0 0 0 0>;
-
-		/* BDF 2.1.0 */
-		pcie1_bus2_dev1_fn0: pcie1_bus2_dev1_fn0 {
-			reg = <0x800 0x0 0x0 0x0 0x0>;
-		};
-
-		/* BDF 2.2.0 */
-		pcie1_bus2_dev2_fn0: pcie1_bus2_dev2_fn0 {
-			reg = <0x1000 0x0 0x0 0x0 0x0>;
-			/* BDF 4.0.0 */
-			pcie1_bus4_dev0_fn0: pcie1_bus4_dev0_fn0 {
-				reg = <0x0 0x0 0x0 0x0 0x0>;
-				#address-cells = <1>;
-				#size-cells = <1>;
-			};
-		};
-
-		/* BDF 2.3.0 */
-		pcie1_bus2_dev3_fn0: pcie1_bus2_dev3_fn0 {
-			reg = <0x1800 0x0 0x0 0x0 0x0>;
-		};
-	};
 };
 
 &sdhc_1 {

@@ -804,7 +804,7 @@
 		compatible = "arm,coresight-dummy-source";
 		device-name = "snoc";
 
-		atid = <125>;
+		atid = <108>;
 		out-ports {
 			port {
 				snoc_out_funnel_in0: endpoint {
@@ -1310,6 +1310,7 @@
 		qcom,atid-num = <1>;
 		atid = <44>;
 		trace-name = "wpss_etm0";
+		status = "disabled";
 
 		out-ports {
 			port {
@@ -3422,11 +3423,10 @@
 	};
 
 	dummy_eud: dummy_sink {
-		compatible = "arm,coresight-dummy-source";
+		compatible = "arm,coresight-dummy-sink";
 
 		device-name = "eud";
 
-		qcom,dummy-sink;
 		in-ports {
 			port {
 				eud_in_replicator_swao: endpoint {

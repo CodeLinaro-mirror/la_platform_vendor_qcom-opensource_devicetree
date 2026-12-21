@@ -195,7 +195,26 @@ waipio-overlays-dtb-$(CONFIG_ARCH_WAIPIO) += $(WAIPIO_BOARDS) $(WAIPIO_BASE_DTB)
 
 dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
 
-MALABAR_BASE_DTB += malabar.dtb malabar-4gb.dtb
+DIWALI_BASE_DTB += diwali.dtb diwalip.dtb diwali-lte.dtb diwali-hsp.dtb
+DIWALI_BOARDS += \
+		diwali-rumi-overlay.dtbo \
+		diwali-idp-overlay.dtbo \
+		diwali-atp-overlay.dtbo \
+		diwali-qrd-overlay.dtbo \
+		diwali-idp-amoled-overlay.dtbo \
+		diwali-idp-usbc-overlay.dtbo \
+		diwali-idp-hsp-overlay.dtbo \
+		diwali-idp-nopmi-overlay.dtbo \
+		diwali-qrd-nopmi-overlay.dtbo \
+		diwali-qrd-pm8350b-overlay.dtbo
+
+waipio-dtb-$(CONFIG_ARCH_DIWALI) += \
+	$(call add-overlays, $(DIWALI_BOARDS) ,$(DIWALI_BASE_DTB))
+waipio-overlays-dtb-$(CONFIG_ARCH_DIWALI) += $(DIWALI_BOARDS) $(DIWALI_BASE_DTB)
+
+dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
+
+MALABAR_BASE_DTB += malabar.dtb malabar-4gb.dtb malabar-qmb.dtb
 MALABAR_APQ_BASE_DTB += malabarp.dtb
 
 MALABAR_BOARDS += \
@@ -211,6 +230,9 @@ MALABAR_BOARDS += \
 		malabar-mtp-4gb-overlay.dtbo \
 		malabar-cdp-emmc-overlay.dtbo \
 		malabar-mtp-emmc-overlay.dtbo \
+		malabar-mtp-wcn3950-emmc-overlay.dtbo \
+		malabar-mtp-wcn3950-smb1355-emmc-overlay.dtbo \
+		malabar-rcm-emmc-overlay.dtbo \
 		malabar-cdp-ufs3-overlay.dtbo \
 		malabar-mtp-ufs3-overlay.dtbo \
 		malabar-qrd-ufs3-overlay.dtbo
@@ -349,6 +371,7 @@ YUPIK_BOARDS += \
 		yupikp-iot-rb3-gen2-videocollab-overlay.dtbo \
 		yupikp-iot-rb3-gen2-visionkit-overlay.dtbo \
 		yupikp-iot-rb3-gen2-corekit-overlay.dtbo \
+		yupikp-iot-rb3-gen2-ptz-overlay.dtbo \
 		yupikp-iot-aio-bar-overlay.dtbo \
 		yupikp-iot-360-camera-overlay.dtbo \
 		yupikp-iot-controller-overlay.dtbo \
@@ -356,6 +379,7 @@ YUPIK_BOARDS += \
 		katmaip-hsp-pm7250b-overlay.dtbo \
 		katmaip-iot-rb3-gen2-videocollab-overlay.dtbo \
 		katmaip-iot-rb3-gen2-visionkit-overlay.dtbo \
+		katmaip-iot-rb3-gen2-ptz-overlay.dtbo \
 		yupikp-idp-overlay.dtbo \
 		yupikp-qrd-overlay.dtbo \
 		yupikp-idps-amoled-overlay.dtbo \
@@ -786,7 +810,8 @@ MAHUA_BOARDS += \
 		   mahua-crd-cologne-overlay.dtbo \
 		   mahua-qcb-cologne-overlay.dtbo \
 		   mahua-idp-cologne-overlay.dtbo \
-		   mahua-rcm-cologne-overlay.dtbo
+		   mahua-rcm-cologne-overlay.dtbo \
+		   mahua-crd-avf-pvm.dtbo
 
 mahua-dtb-$(CONFIG_ARCH_MAHUA) += \
 	$(call add-overlays, $(MAHUA_BOARDS),$(MAHUA_BASE_DTB))
@@ -877,6 +902,18 @@ canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += canoe-vm-base.dtb \
 				alor-interposer-oemvm-rcm-overlay.dtbo
 
 dtb-y += $(canoe_tuivm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_WAIPIO), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+waipio_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += waipio-vm-cdp.dtb \
+                                waipio-vm-mtp.dtb \
+                                waipio-vm-rumi.dtb \
+                                waipio-vm-qrd.dtb
+
+dtb-y += $(waipio_tuivm-dtb-y)
 
 endif
 endif
@@ -1039,9 +1076,11 @@ SECA_LA_GVM_BOARDS += \
 SECA_LA_GVM_BASE_DTB += seca-sdp8-vm-la.dtb
 
 SECA_MULTI_GVM_BOARDS += \
-		seca-sdp8-vm-lv-mt-overlay.dtbo
+		seca-sdp8-vm-lv-mt-overlay.dtbo \
+		seca-sdp8-vm-la-mt-overlay.dtbo
 
-SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb
+SECA_MULTI_GVM_BASE_DTB += seca-sdp8-vm-lv-mt.dtb \
+			seca-sdp8-vm-la-mt.dtb
 
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(call add-overlays, $(SA8797P_LA_GVM_BOARDS),$(SA8797P_LA_GVM_BASE_DTB)) \
@@ -1187,6 +1226,12 @@ autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(LEMANS_GH_LA_GVM_FLEX_QAM_BOARDS) $(LEMANS_GH_LA_GVM_FLEX_QAM_BASE_DTB)
 
 dtb-y += $(autogvm-dtb-y) $(autogvm-overlays-dtb-y)
+endif
+endif
+
+ifneq ($(filter y, $(CONFIG_ARCH_LEMANS) $(CONFIG_ARCH_MONACO_AUTO) $(CONFIG_ARCH_NORD)),)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+dtb-y += autogvm-overlay.dtbo
 endif
 endif
 

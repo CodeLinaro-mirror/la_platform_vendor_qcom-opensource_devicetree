@@ -28,7 +28,7 @@
 
 	chosen {
 		bootargs = "nokaslr log_buf_len=1M ufshcd-core.use_mcq_mode=n driver_async_probe=arm-scmi pcie_pme=nomsi fw_devlink.strict=1";
-		bootconfig = "androidboot.dtbo_idx=1";
+		bootconfig = "androidboot.dtbo_idx=0","androidboot.ddr_size=32GB";
 	};
 
 	reserved_memory: reserved-memory {
@@ -92,9 +92,20 @@
 			qcom,label = <0x81>;
 		};
 
+		tcsr_shared_iomem: tcsr_sh_iomem {
+			no-map;
+			qcom,label = <0x82>;
+		};
+
 		gptp_timedata_mem: gptp_timedata_region {
 			no-map;
 			qcom,label = <0x61>;
+		};
+
+		ipc_shared_mem: ipc_shared_mem@ad000000 {
+			reg = <0x0 0xad000000 0x0 0x2000000>;
+			no-map;
+			qcom,label = <0x4F>;
 		};
 
 		cp_pixel_mem: cp_pixel_region {
@@ -1563,6 +1574,7 @@
 		interrupts = <IPCC_CLIENT_APSS
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_apss_cl0_ack: ipcc-self-ping-apss_cl0_ack {
@@ -1573,6 +1585,7 @@
 		interrupts = <IPCC_CLIENT_APSS
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_adsp_cl0: ipcc-self-ping-adsp_cl0 {
@@ -1583,6 +1596,7 @@
 		interrupts = <IPCC_CLIENT_LPASS
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_adsp_cl0_ack: ipcc-self-ping-adsp_cl0_ack {
@@ -1593,6 +1607,7 @@
 		interrupts = <IPCC_CLIENT_LPASS
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp0_cl0: ipcc-self-ping-gpdsp0_cl0 {
@@ -1603,6 +1618,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP0
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp0_cl0_ack: ipcc-self-ping-gpdsp0_cl0_ack {
@@ -1613,6 +1629,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP0
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp1_cl0: ipcc-self-ping-gpdsp1_cl0 {
@@ -1623,6 +1640,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP1
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp1_cl0_ack: ipcc-self-ping-gpdsp1_cl0_ack {
@@ -1633,6 +1651,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP1
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	qcom_rng_ee3: qrng@10dc000 {
